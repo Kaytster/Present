@@ -1,0 +1,54 @@
+﻿/*.usernameForm {
+    height: 500px;
+    background-color: floralwhite;
+    border: solid;
+    border-color: var(--CoffeeBean);
+    border-width: 1px;
+    border-radius: 40px;
+
+    align-content:center;
+    align-items: center;
+
+}
+.usernameForm > div {
+    background-color: blue;
+    width: 250px;
+}*/
+
+.login {
+    align-content: center;
+    display: flex;
+    justify-content: center;
+}
+
+.card {
+    background-color: ghostwhite;
+    height: 500px;
+    width: 500px;
+    border: solid;
+    border-width: 1px;
+    border-color: var(--CoffeeBean);
+    border-radius: 25px;
+}
+.card-header {
+    line-height: 50px;
+}
+.card-body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+   
+}
+
+.usernameForm > div {
+/*    background-color: blue;*/
+    width: 325px;
+    
+}
+
+.next {
+    background-color: var(--SteelAzure);
+    width: 325px;
+    font-size: 20px;
+}
+

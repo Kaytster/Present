@@ -1,3 +1,12 @@
+:root {
+    --Honeydew: #E3F5ED; /*Background*/
+    --Chartreuse: #C3F73A;
+    --LightGreen: #95E06C;
+    --MintLeaf: #68B684;
+    --SteelAzure: #094D92;
+    --CoffeeBean: #1C1018; /*Text*/
+}
+
 html {
   font-size: 14px;
 }
@@ -19,4 +28,9 @@ html {
 
 body {
   margin-bottom: 60px;
+  background-color: var(--Honeydew);
+}
+
+.navbar {
+    background-color: var(--MintLeaf);
 }
