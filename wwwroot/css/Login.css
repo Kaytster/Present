@@ -24,7 +24,8 @@
 .card {
     background-color: ghostwhite;
     height: 500px;
-    width: 500px;
+    width: 100%;
+    max-width: 500px;
     border: solid;
     border-width: 1px;
     border-color: var(--CoffeeBean);
@@ -50,5 +51,9 @@
     background-color: var(--SteelAzure);
     width: 325px;
     font-size: 20px;
+}
+.next:hover {
+    background-color: #2a7fd5;
+    transition: 0.5s;
 }
 

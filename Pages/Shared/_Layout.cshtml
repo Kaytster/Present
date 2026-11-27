@@ -12,22 +12,53 @@
 
 <body>
     <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light  border-bottom box-shadow mb-3">
-            <div class="container">
-                <a class="navbar-brand" asp-area="" asp-page="/Index">Present</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-page="/Index">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-page="/Privacy">Privacy</a>
-                        </li>
-                    </ul>
+        @* <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light  border-bottom box-shadow mb-3"> *@
+        @*     <div class="container"> *@
+        @*         <a class="navbar-brand" asp-area="" asp-page="/Index">Present</a> *@
+        @*         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent" *@
+        @*                 aria-expanded="false" aria-label="Toggle navigation"> *@
+        @*             <span class="navbar-toggler-icon"></span> *@
+        @*         </button> *@
+        @*         <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between"> *@
+        @*             <ul class="navbar-nav flex-grow-1"> *@
+        @*                 <li class="nav-item"> *@
+        @*                     <a class="nav-link text-dark" asp-area="" asp-page="/Index">Home</a> *@
+        @*                 </li> *@
+        @*                 <li class="nav-item"> *@
+        @*                     <a class="nav-link text-dark" asp-area="" asp-page="/Privacy">Privacy</a> *@
+        @*                 </li> *@
+        @*             </ul> *@
+        @*         </div> *@
+        @*     </div> *@
+        @* </nav> *@
+        <nav class="sidebar">
+            <div class="sidebar-brand">
+                <div class="row">
+                    <div class="col-4">
+                        <img src="/css/images/c9a.jpg" />
+                    </div>
+                    <div class="col-8">
+                        <div class="brand-title" style="font-size:10px; font-weight: 900;">Present</div>
+                        <div class="brand-subtitle" style="font-size:10px;">Sheffield Hallam University</div>
+                    </div>
+                </div>
+            </div>
+            <hr />
+            <div class="sidebar-nav">
+                <div class="nav btn">
+                    <a class="sidebar-link" asp-page="/Index">Dashboard</a>
+                </div>
+                
+                <div class="nav btn">
+                    <a class="sidebar-link" asp-page="/Index">Check-in</a>
+                </div>
+
+                <div class="nav btn">
+                    <a class="sidebar-link" asp-page="/Index">My Timetable</a>
+                </div>
+
+                <div class="nav btn">
+                    <a class="sidebar-link" asp-page="/Index">My Attendance</a>
                 </div>
             </div>
         </nav>
