@@ -1,9 +1,9 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
-namespace Present.Pages.Home
+namespace Present.Pages.Dashboard
 {
-    public class IndexModel : PageModel
+    public class StudentDashModel : PageModel
     {
         public void OnGet()
         {
