@@ -62,11 +62,7 @@ hr {
 .sidebar > ul {
     list-style: none;
 }
-.col-6 {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
+
 img {
     border-radius: 50%;
     width: 50px;

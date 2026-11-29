@@ -1,4 +1,271 @@
 ﻿@page
 @model Present.Pages.Dashboard.StudentDashModel
 @{
+	ViewData["Title"] = "Student Dashboard";
 }
+
+<head>
+	<link rel="stylesheet" href="~/css/Dashboard.css" asp-append-version="true" />
+</head>
+<h1>Student Dash</h1>
+
+<div class="dashboard">
+	<section class="header">
+		<section class="title-line">
+			<div class="header-text">
+				<h2>Welcome back, {student}</h2>
+				<p>27th November, 2026</p>
+			</div>
+			<div class="header-action">
+				<div class="mb-3">
+					<a class="checkin btn" asp-page="/Attendance/CheckIn">Check in to a session</a>
+				</div>
+			</div>
+		</section>
+
+		<section class="stats">
+
+			<div class="card">
+				<div class="card-body">
+					@* Attendance *@
+					<div class="row">
+						<div class="col-4">
+							<div class="stat-icon stat-icon--lime"> 
+								<img src="/css/images/percentage-dark.png" />	
+							</div>
+						</div>
+						<div class="col-8">
+							<div class="stat-title">Attendance Rate</div>
+							<div class="stat-subtitle">{86}%</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="card">
+				<div class="card-body">
+					@* Sessions *@
+					<div class="row">
+						<div class="col-4">
+							<div class="stat-icon stat-icon--green">
+								<img src="/css/images/checkmark-dark.png" />
+							</div>
+						</div>
+						<div class="col-8">
+							<div class="stat-title">Sessions Attended</div>
+							<div class="stat-subtitle">{18} of {21}</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="card">
+				<div class="card-body">
+					@* Late *@
+					<div class="row">
+						<div class="col-4">
+							<div class="stat-icon stat-icon--red">
+								<img src="/css/images/clock-dark.png" />
+							</div>
+						</div>
+						<div class="col-8">
+							<div class="stat-title">Late</div>
+							<div class="stat-subtitle">{5}</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="card">
+				<div class="card-body">
+					@* Excused *@
+					<div class="row">
+						<div class="col-4">
+							<div class="stat-icon stat-icon--orange">
+								<img src="/css/images/note-dark.png" />
+							</div>
+						</div>
+						<div class="col-8">
+							<div class="stat-title">Excused</div>
+							<div class="stat-subtitle">{3}</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+		</section>
+	</section>
+	<hr />
+
+	<section class="main">
+		<div class="row">
+			<div class="col-7">
+
+				<div class="card">
+					<div class="card-body">
+						<div class="card-title" style="display: flex; justify-content: space-between; align-items: center;">
+							<p> Today's Sessions </p>
+							<div class="mb-3">
+								<a class="checkin btn" asp-page="/Attendance/CheckIn">Check in to a session</a>
+							</div>
+						</div>
+
+						<div class="row">
+							<div class="col">
+								<p style="font-size: 10px; margin: 0;">Start</p>
+								<p style="font-size: 15px; margin: 0;">{Start}</p>
+							</div>
+							<div class="col">
+								<p style="font-size: 15px; margin: 0;">{Module}, {LectureNo.}</p>
+								<p style="font-size: 10px; margin: 0;">{RoomNo.} · {StaffName} · {Start}-{Finish}</p>
+							</div>
+							<div class="col">
+								<div class="status">Present, checked in at {time}</div>
+							</div>
+						</div>
+						<hr />
+						<div class="row">
+							<div class="col">
+								<p style="font-size: 10px; margin: 0;">Start</p>
+								<p style="font-size: 15px; margin: 0;">{Start}</p>
+							</div>
+							<div class="col">
+								<p style="font-size: 15px; margin: 0;">{Module}, {LectureNo.}</p>
+								<p style="font-size: 10px; margin: 0;">{RoomNo.} · {StaffName} · {Start}-{Finish}</p>
+							</div>
+							<div class="col">
+								<div class="status">Present, checked in at {time}</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="card">
+					<div class="card-body">
+						<p> Coming Up</p>
+						<div class="row">
+							<div class="col">
+								<p style="font-size: 10px; margin: 0;">Start</p>
+								<p style="font-size: 15px; margin: 0;">{Start}</p>
+							</div>
+							<div class="col">
+								<p style="font-size: 15px; margin: 0;">{Module}, {LectureNo.}</p>
+								<p style="font-size: 10px; margin: 0;">{RoomNo.} · {StaffName} · {Start}-{Finish}</p>
+							</div>
+							<div class="col">
+								<p style="font-size: 10px; margin: 0;">in {2 days}</p>
+							</div>
+						</div>
+						<hr />
+						<div class="row">
+							<div class="col">
+								<p style="font-size: 10px; margin: 0;">Start</p>
+								<p style="font-size: 15px; margin: 0;">{Start}</p>
+							</div>
+							<div class="col">
+								<p style="font-size: 15px; margin: 0;">{Module}, {LectureNo.}</p>
+								<p style="font-size: 10px; margin: 0;">{RoomNo.} · {StaffName} · {Start}-{Finish}</p>
+							</div>
+							<div class="col">
+								<p style="font-size: 10px; margin: 0;">in {7 days}</p>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="card">
+					<div class="card-body">
+						<p> Recent</p>
+						<div class="row" style="display: flex; justify-content: space-between;">
+							<div class="col">
+								<p style="font-size: 15px; margin: 0;">{Module}, {LectureNo.}</p>
+								<p style="font-size: 10px; margin: 0;">{RoomNo.} · {StaffName} · {Start}-{Finish}</p>
+							</div>
+							<div class="col">
+								<div class="status">Present</div>
+							</div>
+						</div>
+						<hr />
+						<div class="row" style="display: flex; justify-content: space-between;">
+							<div class="col">
+								<p style="font-size: 15px; margin: 0;">{Module}, {LectureNo.}</p>
+								<p style="font-size: 10px; margin: 0;">{RoomNo.} · {StaffName} · {Start}-{Finish}</p>
+							</div>
+							<div class="col">
+								<div class="status">Late</div>
+							</div>
+						</div>
+						<hr />
+						<div class="row" style="display: flex; justify-content: space-between;">
+							<div class="col">
+								<p style="font-size: 15px; margin: 0;">{Module}, {LectureNo.}</p>
+								<p style="font-size: 10px; margin: 0;">{RoomNo.} · {StaffName} · {Start}-{Finish}</p>
+							</div>
+							<div class="col">
+								<div class="status">Excused</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+			</div>
+			<div class="col-4">
+				
+				<div class="card">
+					<div class="card-body">
+						<div class="row">
+							<div class="col-4">
+								<div class="stat-icon stat-icon--lime">
+									<img src="/css/images/bell-dark.png" />
+								</div>
+							</div>
+							<div class="col-8">
+								<p>Alerts</p>
+							</div>
+						</div>
+
+						<p>{session} has started</p>
+					</div>
+				</div>
+				<div class="card">
+					<div class="card-body">
+						<p>Attendance by Module</p>
+						<div class="row" style="margin-bottom: 10px;">
+							<div class="col" style="display: flex; justify-content: space-between;">
+								<p style="font-size: 10px;">{Module}</p>
+								<p style="font-size: 10px;">{Percentage}% · {Attended}/{Total} </p>
+							</div>
+							<div class="progress px-0" style="height: 10px;">
+								<div class="progress-bar" role="progressbar" style="width: 25%;" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"></div>
+							</div> @*Width changes based on value, so 88% attendance = 88% width.*@
+						</div>
+						<div class="row" style="margin-bottom: 10px;">
+							<div class="col" style="display: flex; justify-content: space-between;">
+								<p style="font-size: 10px;">{Module}</p>
+								<p style="font-size: 10px;">{Percentage}% · {Attended}/{Total} </p>
+							</div>
+							<div class="progress px-0" style="height: 10px;">
+								<div class="progress-bar" role="progressbar" style="width: 25%;" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"></div>
+							</div> @*Width changes based on value, so 88% attendance = 88% width.*@
+						</div>
+						<div class="row">
+							<div class="col" style="display: flex; justify-content: space-between;">
+								<p style="font-size: 10px;">{Module}</p>
+								<p style="font-size: 10px;">{Percentage}% · {Attended}/{Total} </p>
+							</div>
+							<div class="progress px-0" style="height: 10px;">
+								<div class="progress-bar" role="progressbar" style="width: 25%;" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"></div>
+							</div> @*Width changes based on value, so 88% attendance = 88% width.*@
+						</div>
+					</div>
+				</div>
+
+			</div>
+		</div>
+	</section>
+</div>
+
+@* <a href="https://www.flaticon.com/free-icons/percentage" title="percentage icons">Percentage icons created by Roundicons - Flaticon</a> *@
+@* <a href="https://www.flaticon.com/free-icons/attend" title="attend icons">Attend icons created by juicy_fish - Flaticon</a> *@
+@* <a href="https://www.flaticon.com/free-icons/clock" title="clock icons">Clock icons created by CreativeCons - Flaticon</a> *@
+@* <a href="https://www.flaticon.com/free-icons/notepad" title="notepad icons">Notepad icons created by Magnific - Flaticon</a> *@
+@* <div> Icons made by <a href="https://www.flaticon.com/authors/pixel-perfect" title="Pixel perfect"> Pixel perfect </a> from <a href="https://www.flaticon.com/" title="Flaticon">www.flaticon.com'</a></div> *@

@@ -1,0 +1,75 @@
+﻿.checkin {
+    background-color: var(--SteelAzure);
+    width: 200px;
+    font-size: 15px;
+}
+.checkin:hover {
+    background-color: #2a7fd5;
+    transition: 0.5s;
+}
+
+.title-line, .stats {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.stats > .card {
+    width: 250px;
+}
+
+.main > .row > .col-6 > .card, .main > .row > .col-4 > .card {
+    width: 100%;
+    margin-bottom: 20px;
+}
+.main > .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.stat-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+.stat-icon--lime {
+    background-color: var(--Chartreuse);
+}
+.stat-icon--green {
+    background-color: #609e21;
+}
+.stat-icon--red {
+    background-color: #fe361b;
+}
+.stat-icon--orange {
+    background-color: #eea20c;
+}
+.stat-icon img {
+    width: 20px;
+    object-fit: contain;
+    border-radius: 0; 
+}
+
+.stat-title {
+    font-size: 10px;
+}
+.stat-subtitle {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.status {
+    border-radius: 20px;
+    background-color: red;
+    font-size: 10px; 
+    text-align: center;
+    padding: 5px;
+}
+.status > .row > .col-7 > .card {
+    margin-bottom: 10px;
+}
