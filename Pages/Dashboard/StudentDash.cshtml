@@ -258,7 +258,29 @@
 						</div>
 					</div>
 				</div>
-
+				<table>
+					<thead>
+						<tr>
+							<th>Student</th>
+							<th>Time Logged</th>
+							<th>Status</th>
+							<th>Module ID</th>
+							<th>Class ID</th>
+						</tr>
+					</thead>
+					<tbody>
+						@foreach (var log in Model.Logs)
+						{
+							<tr>
+								<td>@log.StudentName</td>
+								<td>@log.TimeLogged</td>
+								<td>@log.Type</td>
+								<td>@log.ModuleId</td>
+								<td>@log.ClassId</td>
+							</tr>
+						}
+					</tbody>
+				</table>
 			</div>
 		</div>
 	</section>
