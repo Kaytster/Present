@@ -1,4 +1,60 @@
 ﻿@page
-@model Present.Pages.Attendance.CheckInModel
+@model Present.Pages.Attendance.CheckInModel;
 @{
+	ViewData["Title"] = "Checkin - Enter Code";
 }
+
+
+<head>
+	<link rel="stylesheet" href="~/css/Checkin.css" asp-append-version="true" />
+</head>
+<h1>CheckIN</h1>
+
+		<div class="checkin">
+			<div class="card">
+				<div class="card-header">
+					<p style="font-size: 40px;">Enter Code</p>
+				</div>
+				<div class="card-body">
+					<form asp-action="Login" class="codeForm">
+						<label @* asp-for="username" *@ class="form-label" style="font-size: 20px;">Code</label>
+						<div class="mb-3 code-box">
+							<input type="text"
+								id="code"
+								name="code"
+								class="form-control" 
+								style="font-size: 20px;"/>
+							<input type="text"
+								   id="code"
+								   name="code"
+								   class="form-control"
+								   style="font-size: 20px;" />
+						   <input type="text"
+								id="code"
+								name="code"
+								class="form-control" 
+								style="font-size: 20px;"/>
+							<input type="text"
+								   id="code"
+								   name="code"
+								   class="form-control"
+								   style="font-size: 20px;" />
+						   <input type="text"
+								id="code"
+								name="code"
+								class="form-control" 
+								style="font-size: 20px;"/>
+								<input type="text"
+								id="code"
+								name="code"
+								class="form-control" 
+								style="font-size: 20px;"/>
+
+						</div>
+						<div class="mb-3">
+							<a class="next btn" asp-page="/Dashboard/StudentDash">Check in</a>
+						</div>
+					</form>
+				</div>
+			</div>
+		</div>

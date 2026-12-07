@@ -1,0 +1,54 @@
+﻿.checkin {
+    align-content: center;
+    display: flex;
+    justify-content: center;
+}
+
+.card {
+    background-color: ghostwhite;
+    height: 500px;
+    width: 100%;
+    max-width: 500px;
+    border: solid;
+    border-width: 1px;
+    border-color: var(--CoffeeBean);
+    border-radius: 25px;
+}
+
+.card-header {
+    line-height: 50px;
+}
+
+.card-body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.codeForm > div {
+    /*    background-color: blue;*/
+    width: 325px;
+}
+
+.next {
+    background-color: var(--SteelAzure);
+    width: 325px;
+    font-size: 20px;
+}
+
+.next:hover {
+    background-color: #2a7fd5;
+    transition: 0.5s;
+}
+
+.code-box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#code {
+/*    background-color: red;*/
+    margin: 5px;
+    border: solid 1px var(--SteelAzure);
+}
