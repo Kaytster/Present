@@ -74,6 +74,7 @@ namespace Present.Pages.Login
                 {
                     MatchedAccountId = accountId;
                     MatchedName = fullName;
+                    HttpContext.Session.SetInt32("AccountID", accountId);
 
                     using var roleCmd = connection.CreateCommand();
                     roleCmd.CommandText = """
