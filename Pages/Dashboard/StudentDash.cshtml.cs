@@ -14,11 +14,23 @@ namespace Present.Pages.Dashboard
             _db = db;
         }
 
+        public int AttendanceRate { get; set; }
+        public int SessionsAttended { get; set; }
+        public int TotalSessions { get; set; }
+        public int LateCount { get; set; }
+        public int ExcusedCount { get; set; }
+
+        public string ActiveAlertSession { get; set; } = string.Empty;
+
         public int AccountId { get; set; }
         public string UserId { get; set; } = string.Empty;
         public string FirstName { get; set; } = string.Empty;
         public string LastName { get; set; } = string.Empty;
         public string UniEmail { get; set; } = string.Empty;
+        public List<SessionItem> TodaysSessions { get; set; } = new();
+        public List<SessionItem> UpcomingSessions { get; set; } = new();
+        public List<SessionItem> RecentSessions { get; set; } = new();
+        public List<ModuleAttendanceItem> ModuleBreakdown { get; set; } = new();
         public List<AttendanceRow> Logs { get; set; } = new();
 
         public IActionResult OnGet()
@@ -50,10 +62,12 @@ namespace Present.Pages.Dashboard
                     return RedirectToPage("/Login/Username");
                 }
 
-                UserId = reader.IsDBNull(0) ? string.Empty : reader.GetString(0);
-                FirstName = reader.GetString(1);
-                LastName = reader.GetString(2);
-                UniEmail = reader.GetString(3);
+                FirstName = reader.GetString(0);
+                LastName = reader.GetString(1);
+                //UserId = reader.IsDBNull(0) ? string.Empty : reader.GetString(0);
+                //FirstName = reader.GetString(1);
+                //LastName = reader.GetString(2);
+                //UniEmail = reader.GetString(3);
             }
 
             using (var attendCmd = connection.CreateCommand())
@@ -80,7 +94,30 @@ namespace Present.Pages.Dashboard
             return Page();
         }
 
-        public class AttendanceRow
+        public class SessionItem
+        {
+            public string Start { get; set; } = string.Empty;
+            public string Finish { get; set; } = string.Empty;
+            public string Module { get; set; } = string.Empty;
+            public string LectureNo { get; set; } = string.Empty;
+            public string RoomNo { get; set; } = string.Empty;
+            public string StaffName { get; set; } = string.Empty;
+            public string CheckedInTime { get; set; } = string.Empty;
+            public string Status { get; set; } = string.Empty;
+            public string DaysAwayLabel { get; set; } = string.Empty;
+        }
+
+        public class ModuleAttendanceItem
+        {
+            public string ModuleName { get; set; } = string.Empty;
+            public int Percentage { get; set; }
+            public int Attended { get; set; }
+            public int Total { get; set; }
+        }
+    }
+
+
+    public class AttendanceRow
         {
             public string SessionDate { get; set; } = string.Empty;
             public string Status { get; set; } = string.Empty;
@@ -149,4 +186,4 @@ namespace Present.Pages.Dashboard
         //    int ClassId
         //    );
     }
-}
+
