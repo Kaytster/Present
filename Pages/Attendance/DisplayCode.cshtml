@@ -3,6 +3,9 @@
 @{
 	ViewData["Title"] = "Checkin - Display Code";
 }
+@{
+	var digits = (Model.CurrentCode ?? "000000").PadRight(6, '0').Take(6).ToArray();
+}
 
 
 <head>
@@ -14,55 +17,80 @@
 	<div class="card">
 		<div class="card-header">
 			<p style="font-size: 40px;">Enter Code</p>
+			<small id="timerText">Refreshing in <span id="secondsLeft">@Model.SecondsRemaining</span>s</small>
 		</div>
 		<div class="card-body">
-			<form asp-action="Login" class="codeForm">
-				@* <label @* asp-for="username"  class="form-label" style="font-size: 20px;">Code</label> *@
-				<div class="mb-3 code-box">
-					@* <input type="text" *@
-					@* 	   id="code" *@
-					@* 	   name="code" *@
-					@* 	   class="form-control" *@
-					@* 	   style="font-size: 20px;" /> *@
-					@* <input type="text" *@
-					@* 	   id="code" *@
-					@* 	   name="code" *@
-					@* 	   class="form-control" *@
-					@* 	   style="font-size: 20px;" /> *@
-					@* <input type="text" *@
-					@* 	   id="code" *@
-					@* 	   name="code" *@
-					@* 	   class="form-control" *@
-					@* 	   style="font-size: 20px;" /> *@
-					@* <input type="text" *@
-					@* 	   id="code" *@
-					@* 	   name="code" *@
-					@* 	   class="form-control" *@
-					@* 	   style="font-size: 20px;" /> *@
-					@* <input type="text" *@
-					@* 	   id="code" *@
-					@* 	   name="code" *@
-					@* 	   class="form-control" *@
-					@* 	   style="font-size: 20px;" /> *@
-					@* <input type="text" *@
-					@* 	   id="code" *@
-					@* 	   name="code" *@
-					@* 	   class="form-control" *@
-					@* 	   style="font-size: 20px;" /> *@
+			@* <form asp-action="Login" class="codeForm"> *@
+			@* <label @* asp-for="username"  class="form-label" style="font-size: 20px;">Code</label> *@
+			<div class="mb-3 code-box">
+				@* <input type="text" *@
+				@* 	   id="code" *@
+				@* 	   name="code" *@
+				@* 	   class="form-control" *@
+				@* 	   style="font-size: 20px;" /> *@
+				@* <input type="text" *@
+				@* 	   id="code" *@
+				@* 	   name="code" *@
+				@* 	   class="form-control" *@
+				@* 	   style="font-size: 20px;" /> *@
+				@* <input type="text" *@
+				@* 	   id="code" *@
+				@* 	   name="code" *@
+				@* 	   class="form-control" *@
+				@* 	   style="font-size: 20px;" /> *@
+				@* <input type="text" *@
+				@* 	   id="code" *@
+				@* 	   name="code" *@
+				@* 	   class="form-control" *@
+				@* 	   style="font-size: 20px;" /> *@
+				@* <input type="text" *@
+				@* 	   id="code" *@
+				@* 	   name="code" *@
+				@* 	   class="form-control" *@
+				@* 	   style="font-size: 20px;" /> *@
+				@* <input type="text" *@
+				@* 	   id="code" *@
+				@* 	   name="code" *@
+				@* 	   class="form-control" *@
+				@* 	   style="font-size: 20px;" /> *@
 
-					<p style="font-size: 50px; padding-right: 15px;">1</p>
-					<p style="font-size: 50px; padding-right: 15px;">2</p>
-					<p style="font-size: 50px; padding-right: 15px;">3</p>
-					<p style="font-size: 50px; padding-right: 15px;">4</p>
-					<p style="font-size: 50px; padding-right: 15px;">5</p>
-					<p style="font-size: 50px;">6</p>
+				@* <p style="font-size: 50px; padding-right: 15px;">1</p> *@
+				@* <p style="font-size: 50px; padding-right: 15px;">2</p> *@
+				@* <p style="font-size: 50px; padding-right: 15px;">3</p> *@
+				@* <p style="font-size: 50px; padding-right: 15px;">4</p> *@
+				@* <p style="font-size: 50px; padding-right: 15px;">5</p> *@
+				@* <p style="font-size: 50px;">6</p> *@
+				@for (int i = 0; i < digits.Length; i++)
+				{
+					var paddingStyle = i < digits.Length - 1 ? "padding-right: 15px;" : string.Empty;
+					<p class="code-digit" style="font-size: 50px; margin: 0; @paddingStyle">@digits[i]</p>
+				}
 
 				</div>
 				@* <div class="mb-3"> *@
 				@* 	<a class="next btn" asp-page="/Dashboard/StudentDash">Check in</a> *@
 				@* </div> *@
-			</form>
+			@* </form> *@
 		</div>
 	</div>
 </div>
+
+<script>
+	(function () {
+		let remaining = @Model.SecondsRemaining;
+		const secondsEl = document.getElementById("secondsLeft");
+
+		const interval = setInterval(() => {
+			remaining--;
+			if (remaining <= 0) {
+				clearInterval(interval);
+				window.location.reload();
+				return;
+			}
+			if (secondsEl) {
+				secondsEl.textContent = remaining;
+			}
+		}, 1000);
+	})();
+</script>
 
