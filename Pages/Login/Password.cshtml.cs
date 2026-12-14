@@ -74,6 +74,23 @@ namespace Present.Pages.Login
                 {
                     MatchedAccountId = accountId;
                     MatchedName = fullName;
+                    HttpContext.Session.SetInt32("AccountID", accountId);
+
+                    using var roleCmd = connection.CreateCommand();
+                    roleCmd.CommandText = """
+                        SELECT 1
+                        FROM "UserRole"
+                        WHERE "AccountID" = $accountId
+                        LIMIT 1;
+                        """;
+                    roleCmd.Parameters.AddWithValue("$accountId", accountId);
+
+                    bool hasRole = roleCmd.ExecuteScalar() != null;
+                    if (hasRole)
+                    {
+                        return RedirectToPage("/Dashboard/StaffDash", new { accountId });
+                    }
+
                     return RedirectToPage("/Dashboard/StudentDash", new { accountId });
                 }
 
