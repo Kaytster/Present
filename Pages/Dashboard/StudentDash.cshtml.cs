@@ -70,24 +70,86 @@ namespace Present.Pages.Dashboard
                 //UniEmail = reader.GetString(3);
             }
 
-            using (var attendCmd = connection.CreateCommand())
+            //using (var attendCmd = connection.CreateCommand())
+            //{
+            //    attendCmd.CommandText = """
+            //        SELECT "SessionDate", "Status"
+            //        FROM "AttendanceLog"
+            //        WHERE "AccountID" = $accountId
+            //        ORDER BY "SessionDate" DESC;
+            //        """;
+            //    attendCmd.Parameters.AddWithValue("$accountId", AccountId);
+
+            //    using var attendReader = attendCmd.ExecuteReader();
+            //    while (attendReader.Read())
+            //    {
+            //        Logs.Add(new AttendanceRow
+            //        {
+            //            SessionDate = attendReader.IsDBNull(0) ? string.Empty : attendReader.GetString(0),
+            //            Status = attendReader.IsDBNull(1) ? string.Empty : attendReader.GetString(1)
+            //        });
+            //    }
+
+
+            using (var recentCmd = connection.CreateCommand())
             {
-                attendCmd.CommandText = """
-                    SELECT "SessionDate", "Status"
+                recentCmd.CommandText = """
+                    SELECT "TimeLogged", "Type", "ModuleID", "ClassID"
                     FROM "AttendanceLog"
                     WHERE "AccountID" = $accountId
-                    ORDER BY "SessionDate" DESC;
+                    ORDER BY "LogID" DESC;
                     """;
-                attendCmd.Parameters.AddWithValue("$accountId", AccountId);
+                recentCmd.Parameters.AddWithValue("$accountId", AccountId);
 
-                using var attendReader = attendCmd.ExecuteReader();
-                while (attendReader.Read())
+                using var recentReader = recentCmd.ExecuteReader();
+                while (recentReader.Read())
                 {
-                    Logs.Add(new AttendanceRow
+                    string timeLogged = recentReader.IsDBNull(0) ? string.Empty : recentReader.GetString(0);
+                    string type = recentReader.IsDBNull(1) ? string.Empty : recentReader.GetString(1);
+                    string moduleId = recentReader.IsDBNull(2) ? string.Empty : recentReader.GetValue(2).ToString() ?? string.Empty;
+                    string classId = recentReader.IsDBNull(3) ? string.Empty : recentReader.GetValue(3).ToString() ?? string.Empty;
+
+                    RecentSessions.Add(new SessionItem
                     {
-                        SessionDate = attendReader.IsDBNull(0) ? string.Empty : attendReader.GetString(0),
-                        Status = attendReader.IsDBNull(1) ? string.Empty : attendReader.GetString(1)
+                        Module = $"Module {moduleId}",
+                        LectureNo = $"Class {classId}",
+                        Start = timeLogged,
+                        Status = type
                     });
+                }
+            }
+
+            SessionsAttended = RecentSessions.Count;
+
+            using (var classCountCmd = connection.CreateCommand())
+            {
+                classCountCmd.CommandText = """
+                    SELECT COUNT(*)
+                    FROM "Class";
+                    """;
+                TotalSessions = Convert.ToInt32(classCountCmd.ExecuteScalar() ?? 0);
+            }
+
+            AttendanceRate = TotalSessions > 0
+                ? (int)Math.Round((double)SessionsAttended / TotalSessions * 100)
+                : 0;
+
+            LateCount = RecentSessions.Count(s => s.Status.Equals("Late", StringComparison.OrdinalIgnoreCase));
+            ExcusedCount = RecentSessions.Count(s => s.Status.Equals("Excused", StringComparison.OrdinalIgnoreCase));
+
+            string moduleName = "Module 1";
+            using (var modCmd = connection.CreateCommand())
+            {
+                modCmd.CommandText = """
+                    SELECT "ModuleName"
+                    FROM "Module"
+                    WHERE "ModuleID" = 1
+                    LIMIT 1;
+                    """;
+                var modResult = modCmd.ExecuteScalar();
+                if (modResult != null && modResult != DBNull.Value)
+                {
+                    moduleName = modResult.ToString() ?? "Module 1";
                 }
             }
 
