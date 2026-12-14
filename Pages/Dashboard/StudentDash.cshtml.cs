@@ -153,6 +153,16 @@ namespace Present.Pages.Dashboard
                 }
             }
 
+            ModuleBreakdown.Clear();
+            ModuleBreakdown.Add(new ModuleAttendanceItem
+            {
+                ModuleName = moduleName,
+                Attended = SessionsAttended,
+                Total = TotalSessions,
+                Percentage = AttendanceRate
+            });
+
+
             return Page();
         }
 

@@ -4,6 +4,17 @@
 	ViewData["Title"] = "Student Dashboard";
 }
 
+@{
+	var topModule = Model.ModuleBreakdown.FirstOrDefault() ?? new StudentDashModel.ModuleAttendanceItem
+			{
+				ModuleName = "Module 1",
+				Percentage = 0,
+				Attended = 0,
+				Total = 0
+			};
+	var currentDate = DateTime.Today.ToString("dddd, d MMMM yyyy");
+}
+
 <head>
 	<link rel="stylesheet" href="~/css/Dashboard.css" asp-append-version="true" />
 </head>
@@ -14,7 +25,7 @@
 		<section class="title-line">
 			<div class="header-text">
 				<h2>Welcome back, @Model.FirstName</h2>
-				<p>27th November, 2026</p>
+				<p>@currentDate</p>
 			</div>
 			<div class="header-action">
 				<div class="mb-3">
@@ -250,15 +261,22 @@
 				<div class="card">
 					<div class="card-body">
 						<p>Attendance by Module</p>
-						<div class="row" style="margin-bottom: 10px;">
-							<div class="col" style="display: flex; justify-content: space-between;">
-								<p style="font-size: 10px;">{Module}</p>
-								<p style="font-size: 10px;">{Percentage}% · {Attended}/{Total} </p>
-							</div>
-							<div class="progress px-0" style="height: 10px;">
-								<div class="progress-bar" role="progressbar" style="width: 25%;" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"></div>
-							</div> @*Width changes based on value, so 88% attendance = 88% width.*@
+						<div style="display: flex; justify-content: space-between; font-size: 13px;">
+							<span>@topModule.ModuleName</span>
+							<span>@topModule.Percentage% · @topModule.Attended/@topModule.Total</span>
 						</div>
+						<div class="progress" style="height: 8px; margin-bottom: 12px;">
+							<div class="progress-bar" style="width: @topModule.Percentage%;"></div>
+						</div>
+						@* <div class="row" style="margin-bottom: 10px;"> *@
+						@* 	<div class="col" style="display: flex; justify-content: space-between;"> *@
+						@* 		<p style="font-size: 10px;">{Module}</p> *@
+						@* 		<p style="font-size: 10px;">{Percentage}% · {Attended}/{Total} </p> *@
+						@* 	</div> *@
+						@* 	<div class="progress px-0" style="height: 10px;"> *@
+						@* 		<div class="progress-bar" role="progressbar" style="width: 25%;" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"></div> *@
+						@* 	</div> @*Width changes based on value, so 88% attendance = 88% width.*@ 
+						@* </div> *@
 						<div class="row" style="margin-bottom: 10px;">
 							<div class="col" style="display: flex; justify-content: space-between;">
 								<p style="font-size: 10px;">{Module}</p>
@@ -279,29 +297,6 @@
 						</div>
 					</div>
 				</div>
-				<table>
-					<thead>
-						<tr>
-							<th>Student</th>
-							<th>Time Logged</th>
-							<th>Status</th>
-							<th>Module ID</th>
-							<th>Class ID</th>
-						</tr>
-					</thead>
-					<tbody>
-						@foreach (var log in Model.Logs)
-						{
-							<tr>
-								<td>@log.StudentName</td>
-								<td>@log.TimeLogged</td>
-								<td>@log.Type</td>
-								<td>@log.ModuleId</td>
-								<td>@log.ClassId</td>
-							</tr>
-						}
-					</tbody>
-				</table>
 			</div>
 		</div>
 	</section>
