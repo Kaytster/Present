@@ -4,6 +4,18 @@
 	ViewData["Title"] = "Staff Dashboard";
 }
 
+@{
+	var currentDate = DateTime.Today.ToString("dddd, d MMMM yyyy");
+	var reportsThisMonth = 6;
+	var topModule = Model.ModuleBreakdown.FirstOrDefault() ?? new StaffDashModel.ModuleAttendanceItem
+			{
+				ModuleName = "Module 1",
+				Percentage = 0,
+				Attended = 0,
+				Total = 0
+			};
+}
+
 <head>
 	<link rel="stylesheet" href="~/css/Dashboard.css" asp-append-version="true" />
 </head>
@@ -13,8 +25,8 @@
 	<section class="header">
 		<section class="title-line">
 			<div class="header-text">
-				<h2>Welcome back, {staff}</h2>
-				<p>27th November, 2026</p>
+				<h2>Welcome back, @Model.FirstName</h2>
+				<p>@currentDate</p>
 			</div>
 			@* <div class="header-action"> *@
 			@* 	<div class="mb-3"> *@
@@ -36,7 +48,7 @@
 						</div>
 						<div class="col-8">
 							<div class="stat-title">Attendance Rate</div>
-							<div class="stat-subtitle">{86}%</div>
+							<div class="stat-subtitle">@Model.AttendanceRate%</div>
 						</div>
 					</div>
 				</div>
@@ -53,7 +65,7 @@
 						</div>
 						<div class="col-8">
 							<div class="stat-title">Students Enrolled</div>
-							<div class="stat-subtitle">{100}</div>
+							<div class="stat-subtitle">@Model.StudentsEnrolled</div>
 						</div>
 					</div>
 				</div>
@@ -70,7 +82,7 @@
 						</div>
 						<div class="col-8">
 							<div class="stat-title">Students Below 80%</div>
-							<div class="stat-subtitle">{5}</div>
+							<div class="stat-subtitle">@Model.StudentsBelow80</div>
 						</div>
 					</div>
 				</div>
@@ -87,7 +99,7 @@
 						</div>
 						<div class="col-8">
 							<div class="stat-title">Reports this Month</div>
-							<div class="stat-subtitle">{6}</div>
+							<div class="stat-subtitle">@reportsThisMonth</div>
 						</div>
 					</div>
 				</div>
@@ -143,61 +155,79 @@
 				<div class="card">
 					<div class="card-body">
 						<p> Recent Checkins</p>
-						<table>
-							<tr>
-								<th>
-									Student
-								</th>
-								<th>
-									Module
-								</th>
-								<th>
-									Attendance
-								</th>
-							</tr>
-							<tr>
-								<td>
-									{studentname}
-								</td>
-								<td>
-									{modulename}
-								</td>
-								<td>
-									<div class="status" style="background-color: #609e21">Present</div>
-								</td>
-								<td>
-									<a class="checkin btn" asp-page="/Attendance/CheckIn" style="width: 100px">Edit</a>
-								</td>
-							</tr>
-							<tr>
-								<td>
-									{studentname}
-								</td>
-								<td>
-									{modulename}
-								</td>
-								<td>
-									<div class="status" style="background-color: #609e21">Present</div>
-								</td>
-								<td>
-									<a class="checkin btn" asp-page="/Attendance/CheckIn" style="width: 100px">Edit</a>
-								</td>
-							</tr>
-							<tr>
-								<td>
-									{studentname}
-								</td>
-								<td>
-									{modulename}
-								</td>
-								<td>
-									<div class="status" style="background-color: #fe361b">Late</div>
-								</td>
-								<td>
-									<a class="checkin btn" asp-page="/Attendance/CheckIn" style="width: 100px">Edit</a>
-								</td>
-							</tr>
-						</table>
+						@* <table> *@
+						@* 	<tr> *@
+						@* 		<th> *@
+						@* 			Student *@
+						@* 		</th> *@
+						@* 		<th> *@
+						@* 			Module *@
+						@* 		</th> *@
+						@* 		<th> *@
+						@* 			Attendance *@
+						@* 		</th> *@
+						@* 	</tr> *@
+						@* 	<tr> *@
+						@* 		<td> *@
+						@* 			{studentname} *@
+						@* 		</td> *@
+						@* 		<td> *@
+						@* 			{modulename} *@
+						@* 		</td> *@
+						@* 		<td> *@
+						@* 			<div class="status" style="background-color: #609e21">Present</div> *@
+						@* 		</td> *@
+						@* 		<td> *@
+						@* 			<a class="checkin btn" asp-page="/Attendance/CheckIn" style="width: 100px">Edit</a> *@
+						@* 		</td> *@
+						@* 	</tr> *@
+						@* 	<tr> *@
+						@* 		<td> *@
+						@* 			{studentname} *@
+						@* 		</td> *@
+						@* 		<td> *@
+						@* 			{modulename} *@
+						@* 		</td> *@
+						@* 		<td> *@
+						@* 			<div class="status" style="background-color: #609e21">Present</div> *@
+						@* 		</td> *@
+						@* 		<td> *@
+						@* 			<a class="checkin btn" asp-page="/Attendance/CheckIn" style="width: 100px">Edit</a> *@
+						@* 		</td> *@
+						@* 	</tr> *@
+						@* 	<tr> *@
+						@* 		<td> *@
+						@* 			{studentname} *@
+						@* 		</td> *@
+						@* 		<td> *@
+						@* 			{modulename} *@
+						@* 		</td> *@
+						@* 		<td> *@
+						@* 			<div class="status" style="background-color: #fe361b">Late</div> *@
+						@* 		</td> *@
+						@* 		<td> *@
+						@* 			<a class="checkin btn" asp-page="/Attendance/CheckIn" style="width: 100px">Edit</a> *@
+						@* 		</td> *@
+						@* 	</tr> *@
+						@* </table> *@
+
+						@foreach (var item in Model.RecentCheckins)
+						{
+							var badgeColor = item.Status == "Late" ? "#fe361b" : "#609e21";
+
+							<div class="row" style="display: flex; justify-content: space-between; align-items: center;">
+								<div>
+									<span>@item.StudentName</span>
+									<span>@item.ModuleName</span>
+								</div>
+								<div style="display: flex; gap: 8px; align-items: center;">
+									<span class="status" style="background-color: @badgeColor">@item.Status</span>
+									<a asp-page="/Attendance/EditLog" asp-route-logId="@item.LogId" class="btn btn-primary btn-sm">Edit</a>
+								</div>
+							</div>
+							<hr />
+						}
+
 						@* <div class="row" style="display: flex; justify-content: space-between;"> *@
 						@* 	<div class="col"> *@
 						@* 		<p style="font-size: 15px; margin: 0;">{Module}, {LectureNo.}</p> *@
@@ -252,15 +282,23 @@
 				<div class="card">
 					<div class="card-body">
 						<p>Attendance by Module</p>
-						<div class="row" style="margin-bottom: 10px;">
-							<div class="col" style="display: flex; justify-content: space-between;">
-								<p style="font-size: 10px;">{Module}</p>
-								<p style="font-size: 10px;">{Percentage}% · {Attended}/{Total} </p>
-							</div>
-							<div class="progress px-0" style="height: 10px;">
-								<div class="progress-bar" role="progressbar" style="width: 25%;" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"></div>
-							</div> @*Width changes based on value, so 88% attendance = 88% width.*@
+						<div style="display: flex; justify-content: space-between; font-size: 13px;">
+							<span>@topModule.ModuleName</span>
+							<span>@topModule.Percentage% · @topModule.Attended/@topModule.Total</span>
 						</div>
+						<div class="progress" style="height: 8px; margin-bottom: 12px;">
+							<div class="progress-bar" style="width: @topModule.Percentage%;"></div>
+						</div>
+
+						@* <div class="row" style="margin-bottom: 10px;"> *@
+						@* 	<div class="col" style="display: flex; justify-content: space-between;"> *@
+						@* 		<p style="font-size: 10px;">{Module}</p> *@
+						@* 		<p style="font-size: 10px;">{Percentage}% · {Attended}/{Total} </p> *@
+						@* 	</div> *@
+						@* 	<div class="progress px-0" style="height: 10px;"> *@
+						@* 		<div class="progress-bar" role="progressbar" style="width: 25%;" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"></div> *@
+						@* 	</div> @*Width changes based on value, so 88% attendance = 88% width.*@
+						@* </div> *@
 						<div class="row" style="margin-bottom: 10px;">
 							<div class="col" style="display: flex; justify-content: space-between;">
 								<p style="font-size: 10px;">{Module}</p>
