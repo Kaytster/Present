@@ -1,4 +1,64 @@
 ﻿@page
 @model Present.Pages.Attendance.ModulesModel
 @{
+    ViewData["Title"] = "My Modules";
 }
+
+<head>
+    <link rel="stylesheet" href="~/css/Modules.css" asp-append-version="true" />
+</head>
+
+<div class="modules-page">
+    <div class="modules-header">
+        <div>
+            <h1 class="modules-title">My modules</h1>
+        </div>
+
+        <form method="get" class="sort-form">
+            <label for="sortBy" class="visually-hidden">Sort by</label>
+            <select id="sortBy" name="SortBy" asp-for="SortBy" class="sort-select" onchange="this.form.submit()">
+                <option value="Code">Sort by: Code</option>
+                <option value="Name">Sort by: Name</option>
+                <option value="Attendance">Sort by: Attendance</option>
+            </select>
+        </form>
+    </div>
+
+    <div class="modules-grid">
+        @foreach (var item in Model.Modules)
+        {
+            var barColor = item.AttendancePercent >= Model.MinimumAttendancePercent ? "#5aa469" : "#d9822b";
+
+            <div class="module-card">
+                <div class="module-card-top">
+                    <div>
+                        <div class="module-code">@item.Code</div>
+                        <h2 class="module-name">@item.Name</h2>
+                    </div>
+                </div>
+
+                <div class="module-meta">
+                    <div>@item.LecturerName · @item.Room</div>
+                    <div>Next: @item.NextSessionText</div>
+                </div>
+
+                <div class="attendance-block">
+                    <div class="attendance-row-top">
+                        <span class="attendance-label">Attendance</span>
+                        <span class="attendance-summary">@item.AttendancePercent% · @item.AttendedSessions of @item.TotalSessions sessions</span>
+                    </div>
+
+                    <div class="progress-track">
+                        <div class="progress-fill" style="width: @item.AttendancePercent%; background-color: @barColor;"></div>
+                    </div>
+                </div>
+
+                <div class="module-actions">
+                    <a asp-page="/Attendance/CheckIn" asp-route-moduleId="@item.ModuleId" class="btn-primary-action">
+                        Check in
+                    </a>
+                </div>
+            </div>
+        }
+    </div>
+</div>
