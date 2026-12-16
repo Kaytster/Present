@@ -4,6 +4,15 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - Present</title>
+    <script>
+        (function () {
+            try {
+                if (localStorage.getItem("present-theme") === "dark") {
+                    document.documentElement.setAttribute("data-theme", "dark");
+                }
+            } catch (e) { }
+        })();
+    </script>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/Present.styles.css" asp-append-version="true" />
@@ -24,7 +33,7 @@
             <div class="sidebar-nav">
                 <a class="sidebar-link" asp-page="/Index">Dashboard</a>
                 <a class="sidebar-link" asp-page="/Attendance/CheckIn">Check-in</a>
-                <a class="sidebar-link">My Timetable</a>
+                <a class="sidebar-link" asp-page="/Attendance/Modules">My Timetable</a>
                 <a class="sidebar-link" asp-page="/Attendance/Modules">My Attendance</a>
                 <a class="sidebar-link" asp-page="/Index">Log Out</a>
             </div>
@@ -63,29 +72,41 @@
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
+    <script>
+        (function () {
+            var toggle = document.getElementById("darkModeSwitch");
+            if (toggle) {
+                toggle.checked = document.documentElement.getAttribute("data-theme") === "dark";
+                toggle.addEventListener("change", function () {
+                    if (toggle.checked) {
+                        document.documentElement.setAttribute("data-theme", "dark");
+                        try { localStorage.setItem("present-theme", "dark"); } catch (e) { }
+                    } else {
+                        document.documentElement.removeAttribute("data-theme");
+                        try { localStorage.setItem("present-theme", "light"); } catch (e) { }
+                    }
+                });
+            }
+
+            var backBtn = document.getElementById("layoutBackBtn");
+            if (!backBtn) return;
+
+            var path = window.location.pathname.toLowerCase();
+            if (path === "/" || path === "/index") {
+                backBtn.style.display = "none";
+                return;
+            }
+
+            backBtn.addEventListener("click", function () {
+                if (window.history.length > 1 && document.referrer && document.referrer.indexOf(window.location.origin) === 0) {
+                    window.history.back();
+                } else {
+                    window.location.href = "/";
+                }
+            });
+        })();
+    </script>
 
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>
-
-<script>
-    (function () {
-        var backBtn = document.getElementById("layoutBackBtn");
-        if (!backBtn) return;
-
-        var path = window.location.pathname.toLowerCase();
-        var isHome = path === "/" || path === "/index";
-        if (isHome) {
-            backBtn.style.display = "none";
-            return;
-        }
-
-        backBtn.addEventListener("click", function () {
-            if (window.history.length > 1 && document.referrer && document.referrer.indexOf(window.location.origin) === 0) {
-                window.history.back();
-            } else {
-                window.location.href = "/";
-            }
-        });
-    })();
-</script>
