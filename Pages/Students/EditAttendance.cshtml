@@ -1,4 +1,62 @@
 ﻿@page
 @model Present.Pages.Students.EditAttendanceModel
 @{
+	ViewData["Title"] = "Edit Attendance";
 }
+
+
+<head>
+	<link rel="stylesheet" href="~/css/Edit.css" asp-append-version="true" />
+</head>
+<h1>EDIT</h1>
+
+<div class="edit">
+    <div class="card">
+        <div class="card-header">
+            <p style="font-size: 40px;">Editing Checkin</p>
+            <p style="font-size: 20px;">{studentname}</p>
+            <p style="font-size: 20px;">{studentnumber} · {Module} · {Class}</p>
+        </div>
+        <div class="card-body">
+            <div class="edit-row">
+                <div class="edit-col">
+                    <span class="edit-label">Check-in method</span>
+                    <span class="edit-value">Session Code</span>
+                </div>
+                <div class="edit-col">
+                    <span class="edit-label">Original Log</span>
+                    <span class="edit-value">{timestamp}</span>
+                </div>
+            </div>
+
+            <hr />
+            <div class="edit-form">
+                <p class="edit-value">Status</p>
+                <button type="button" class="status-btn" style="background-color: #609e21"> Present </button>
+                <button type="button" class="status-btn" style="background-color: #fe361b"> Late </button>
+                <button type="button" class="status-btn" style="background-color: #eea20c"> Excused </button>
+                <button type="button" class="status-btn" style="background-color: #374033"> Absent </button>
+                <p class="edit-value">Checked in at</p>
+                @* <label asp-for="time" class="form-label" style="font-size: 20px;">Username</label> *@
+                <input @*asp-for="time" *@
+                       type="text"
+                       id="username"
+                       name="UniEmail"
+                       class="form-control"
+                       style="font-size: 20px;" />
+
+                <p class="edit-value">Reason for Change</p>
+                <input @*asp-for="time" *@
+                       type="text"
+                       id="username"
+                       name="UniEmail"
+                       class="form-control"
+                       style="font-size: 20px;" />
+
+                <div class="mb-3">
+                    <button type="submit" class="next btn">Submit Changes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
