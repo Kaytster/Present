@@ -76,17 +76,39 @@ namespace Present.Pages.Login
                     MatchedName = fullName;
                     HttpContext.Session.SetInt32("AccountID", accountId);
 
+                    string? roleValue = null;
+
                     using var roleCmd = connection.CreateCommand();
                     roleCmd.CommandText = """
-                        SELECT 1
+                        SELECT *
                         FROM "UserRole"
                         WHERE "AccountID" = $accountId
                         LIMIT 1;
                         """;
                     roleCmd.Parameters.AddWithValue("$accountId", accountId);
 
-                    bool hasRole = roleCmd.ExecuteScalar() != null;
-                    if (hasRole)
+                    using var roleReader = roleCmd.ExecuteReader();
+                    if (roleReader.Read())
+                    {
+                        for (int i = 0; i < roleReader.FieldCount; i++)
+                        {
+                            string colName = roleReader.GetName(i);
+                            if (!string.Equals(colName, "AccountID", StringComparison.OrdinalIgnoreCase) &&
+                                !string.Equals(colName, "UserRoleID", StringComparison.OrdinalIgnoreCase) &&
+                                !roleReader.IsDBNull(i))
+                            {
+                                roleValue = roleReader.GetValue(i).ToString();
+                                break;
+                            }
+                        }
+                    }
+
+                    if (roleValue == "4")
+                    {
+                        return RedirectToPage("/Students/StudentList", new { accountId });
+                    }
+
+                    if (!string.IsNullOrEmpty(roleValue))
                     {
                         return RedirectToPage("/Dashboard/StaffDash", new { accountId });
                     }

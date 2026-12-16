@@ -1,4 +1,137 @@
 ﻿@page
 @model Present.Pages.Students.StudentListModel
 @{
+    ViewData["Title"] = "My students";
 }
+
+<head>
+    <link rel="stylesheet" href="~/css/Students.css" asp-append-version="true" />
+</head>
+
+<div class="students-page">
+    <div class="students-header">
+        <h1 class="students-title">My students</h1>
+        <p class="students-subtitle">
+            Your personal tutees for @Model.AcademicYear, with their attendance this term. Students below the @Model.MinimumAttendancePercent% minimum are listed first.
+        </p>
+    </div>
+
+    <div class="kpi-grid">
+        <div class="kpi-card">
+            <div class="kpi-label">Students</div>
+            <div class="kpi-value">@Model.TotalStudentsCount</div>
+        </div>
+
+        <div class="kpi-card">
+            <div class="kpi-label">Average attendance</div>
+            <div class="kpi-value">@Model.AverageAttendancePercent%</div>
+        </div>
+
+        <div class="kpi-card kpi-card--highlight">
+            <div class="kpi-label">Below @Model.MinimumAttendancePercent% minimum</div>
+            <div class="kpi-value">@Model.BelowMinimumCount</div>
+        </div>
+    </div>
+
+    <form method="get" class="filter-card">
+        <div class="filter-field">
+            <label class="filter-label" for="searchTerm">Search students</label>
+            <input id="searchTerm"
+                   type="text"
+                   name="SearchTerm"
+                   value="@Model.SearchTerm"
+                   placeholder="Name or student ID"
+                   class="filter-control" />
+        </div>
+
+        <div class="filter-field">
+            <label class="filter-label" for="attendanceFilter">Attendance</label>
+            <select id="attendanceFilter"
+                    name="AttendanceFilter"
+                    asp-for="AttendanceFilter"
+                    class="filter-control"
+                    onchange="this.form.submit()">
+                <option value="All">All students</option>
+                <option value="Below">Below @Model.MinimumAttendancePercent% minimum</option>
+                <option value="OnTrack">@Model.MinimumAttendancePercent%+ on track</option>
+            </select>
+        </div>
+    </form>
+
+    <div class="table-card">
+        <div class="table-card-header">
+            <h2 class="table-card-title">Students</h2>
+            <span class="table-card-count">Showing @Model.PagedStudents.Count of @Model.FilteredStudentsCount</span>
+        </div>
+
+        <table class="students-table">
+            <thead>
+                <tr>
+                    <th>Student</th>
+                    <th>Programme</th>
+                    <th>Attendance</th>
+                    <th>Last check-in</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var student in Model.PagedStudents)
+                {
+                    var isBelow = student.AttendancePercent < Model.MinimumAttendancePercent;
+                    var barColor = isBelow ? "#374151" : "#5aa469";
+
+                    <tr>
+                        <td>
+                            <div class="student-cell">
+                                <div class="student-avatar">@student.Initials</div>
+                                <div>
+                                    <div class="student-name">@student.FullName</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>@student.ProgrammeName</td>
+                        <td>
+                            <div class="attendance-top">
+                                <span class="attendance-pct">@student.AttendancePercent%</span>
+                                <span class="attendance-sessions">· @student.AttendedSessions of @student.TotalSessions</span>
+                            </div>
+                            <div class="mini-progress-track">
+                                <div class="mini-progress-fill" style="width: @student.AttendancePercent%; background-color: @barColor;"></div>
+                            </div>
+                        </td>
+                        <td>@student.LastCheckInText</td>
+                        <td>
+                            <a asp-page="/Students/EditAttendance"
+                               asp-route-logId="@student.LatestLogId"
+                               class="btn-edit-student">
+                                Edit
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+        <div class="table-footer">
+            <span class="footer-note">The @Model.MinimumAttendancePercent% minimum is marked on each bar.</span>
+
+            <div class="pagination-group">
+                <a asp-page="/Students/StudentList"
+                   asp-route-pageNumber="@(Model.PageNumber - 1)"
+                   asp-route-SearchTerm="@Model.SearchTerm"
+                   asp-route-AttendanceFilter="@Model.AttendanceFilter"
+                   class="page-btn @(Model.HasPreviousPage ? "" : "page-btn--disabled")">
+                    Previous
+                </a>
+
+                <a asp-page="/Students/StudentList"
+                   asp-route-pageNumber="@(Model.PageNumber + 1)"
+                   asp-route-SearchTerm="@Model.SearchTerm"
+                   asp-route-AttendanceFilter="@Model.AttendanceFilter"
+                   class="page-btn @(Model.HasNextPage ? "page-btn--active" : "page-btn--disabled")">
+                    Next
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
