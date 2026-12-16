@@ -118,7 +118,7 @@
 						<div class="card-title" style="display: flex; justify-content: space-between; align-items: center;" >
 							<p> Today's Sessions </p>
 							<div class="mb-3">
-								<a class="checkin btn" asp-page="/Attendance/CheckIn">Check in to a session</a>
+								<a class="checkin btn" asp-page="/Attendance/DisplayCode">Check in to a session</a>
 							</div>
 						</div>
 
@@ -222,7 +222,7 @@
 								</div>
 								<div style="display: flex; gap: 8px; align-items: center;">
 									<span class="status" style="background-color: @badgeColor">@item.Status</span>
-									<a asp-page="/Attendance/EditLog" asp-route-logId="@item.LogId" class="btn btn-primary btn-sm">Edit</a>
+									<a asp-page="/Students/EditAttendance" asp-route-logId="@item.LogId" class="btn btn-primary btn-sm">Edit</a>
 								</div>
 							</div>
 							<hr />
