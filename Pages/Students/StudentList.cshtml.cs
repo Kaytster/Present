@@ -151,9 +151,9 @@ namespace Present.Pages.Students
         {
             return new List<StudentRow>
             {
-                new() { LatestLogId = 3, FullName = "Sofia Mendes", StudentNumber = "78490491", ProgrammeName = "Software Engineering", AttendedSessions = 13, TotalSessions = 16, LastCheckInText = "Tue 11 Nov, 10:01" },
-                new() { LatestLogId = 4, FullName = "Ben Carter", StudentNumber = "13350089", ProgrammeName = "Software Engineering", AttendedSessions = 18, TotalSessions = 21, LastCheckInText = "Tue 11 Nov, 10:02" },
-                new() { LatestLogId = 5, FullName = "Aisha Patel", StudentNumber = "22240687", ProgrammeName = "Software Engineering", AttendedSessions = 23, TotalSessions = 25, LastCheckInText = "Tue 11 Nov, 10:03" }
+                new() { LatestLogId = 3, FullName = "Mel Minion", StudentNumber = "78490491", ProgrammeName = "Software Engineering", AttendedSessions = 13, TotalSessions = 16, LastCheckInText = "Tue 11 Nov, 10:01" },
+                new() { LatestLogId = 4, FullName = "Otto Minion", StudentNumber = "13350089", ProgrammeName = "Software Engineering", AttendedSessions = 18, TotalSessions = 21, LastCheckInText = "Tue 11 Nov, 10:02" },
+                new() { LatestLogId = 5, FullName = "Tim Minion", StudentNumber = "22240687", ProgrammeName = "Software Engineering", AttendedSessions = 23, TotalSessions = 25, LastCheckInText = "Tue 11 Nov, 10:03" }
             };
         }
 
