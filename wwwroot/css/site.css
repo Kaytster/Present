@@ -1,85 +1,196 @@
 :root {
-    --Honeydew: #E3F5ED; /*Background*/
+    --Honeydew: #E3F5ED; /* Background */
     --Chartreuse: #C3F73A;
     --LightGreen: #95E06C;
     --MintLeaf: #68B684;
     --SteelAzure: #094D92;
-    --CoffeeBean: #1C1018; /*Text*/
+    --CoffeeBean: #1C1018; /* Text */
 }
 
 html {
-  font-size: 14px;
+    font-size: 14px;
+    position: relative;
+    min-height: 100%;
 }
 
 @media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
+    html {
+        font-size: 16px;
+    }
 }
 
 body {
-  margin-bottom: 60px;
-  background-color: var(--Honeydew);
+    margin: 0;
+    background-color: var(--Honeydew);
+    color: var(--CoffeeBean);
+    line-height: 1.5;
 }
 
-main, footer {
-    margin-left: 200px;
+:focus-visible,
+.btn:focus,
+.btn:active:focus,
+.btn-link.nav-link:focus,
+.form-control:focus,
+.form-check-input:focus {
+    outline: 3px solid var(--SteelAzure);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 0.15rem #FFFFFF, 0 0 0 0.3rem var(--SteelAzure);
 }
 
-nav {
-    width:200px;
-    height: 100vh;
-    position: fixed;
-    top: 0;
-    left: 0;
-    bottom: 0;
-}
 .sidebar {
-    background-color: ghostwhite;
+    background-color: #F4FBF7;
+    color: var(--CoffeeBean);
     position: fixed;
     top: 0;
     left: 0;
     bottom: 0;
-    width: 200px;
+    width: 220px;
     padding: 1rem;
     overflow-y: auto;
     z-index: 1000;
-    border-right: 1px solid var(--MintLeaf);
-}
-hr {
-    color: var(--MintLeaf);
-}
-
-.sidebar > ul {
-    list-style: none;
+    border-right: 1.5px solid var(--MintLeaf);
+    display: flex;
+    flex-direction: column;
 }
 
-img {
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.sidebar-logo {
     border-radius: 50%;
-    width: 50px;
-    height 50px;
+    width: 48px;
+    height: 48px;
+    object-fit: cover;
+    flex-shrink: 0;
 }
 
-.nav {
-    background-color: transparent;
+.brand-meta {
+    min-width: 0;
 }
-.nav:hover {
-    background-color: #2a7fd5;
-    transition: 0.5s;
+
+.brand-title {
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--CoffeeBean);
+    line-height: 1.2;
+}
+
+.brand-subtitle {
+    font-size: 0.8rem;
+    color: var(--CoffeeBean);
+    line-height: 1.25;
+    margin-top: 0.15rem;
+}
+
+.sidebar-divider {
+    border: 0;
+    border-top: 1px solid #B6D6C7;
+    margin: 0.9rem 0;
+    opacity: 1;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
 }
 
 .sidebar-link {
+    display: flex;
+    align-items: center;
+    min-height: 42px;
+    padding: 0.5rem 0.75rem;
+    border-radius: 8px;
     color: var(--CoffeeBean);
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
 }
-.sidebar-link:hover {
-    color: ghostwhite;
+
+    .sidebar-link:hover {
+        background-color: var(--SteelAzure);
+        color: #FFFFFF;
+    }
+
+.sidebar-footer-controls {
+    margin-top: auto;
+    padding-top: 0.5rem;
+}
+
+.dark-mode-switch {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding-left: 0;
+    min-height: 40px;
+}
+
+    .dark-mode-switch .form-check-input {
+        margin-left: 0;
+        width: 2.5rem;
+        height: 1.3rem;
+        cursor: pointer;
+        border-color: var(--SteelAzure);
+    }
+
+        .dark-mode-switch .form-check-input:checked {
+            background-color: var(--SteelAzure);
+            border-color: var(--SteelAzure);
+        }
+
+    .dark-mode-switch .form-check-label {
+        color: var(--CoffeeBean);
+        font-weight: 600;
+        font-size: 0.92rem;
+        cursor: pointer;
+    }
+
+.app-shell {
+    margin-left: 220px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 1rem 1.5rem 2rem 1.5rem;
+}
+
+    .app-shell > main {
+        flex: 1 0 auto;
+    }
+
+.footer {
+    margin-top: 1.5rem;
+    padding-top: 0.85rem;
+    color: var(--CoffeeBean);
+    border-top-color: #B6D6C7 !important;
+    font-size: 0.9rem;
+}
+
+    .footer a {
+        color: var(--SteelAzure);
+        font-weight: 600;
+    }
+
+@media (max-width: 768px) {
+    .sidebar {
+        position: static;
+        width: 100%;
+        height: auto;
+        border-right: none;
+        border-bottom: 1.5px solid var(--MintLeaf);
+    }
+
+    .app-shell {
+        margin-left: 0;
+        padding: 1rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sidebar-link {
+        transition: none;
+    }
 }
