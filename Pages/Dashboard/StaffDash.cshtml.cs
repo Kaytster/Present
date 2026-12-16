@@ -137,7 +137,6 @@ namespace Present.Pages.Dashboard
                     string moduleName = checkinsReader.IsDBNull(2) ? string.Empty : checkinsReader.GetString(2);
                     string rawStatus = checkinsReader.IsDBNull(3) ? "Present" : checkinsReader.GetString(3);
 
-                    // Map log Type (e.g. "Student" / "Late") to badge label shown in image_aff642.png
                     string statusLabel = rawStatus.Equals("Late", StringComparison.OrdinalIgnoreCase)
                         ? "Late"
                         : "Present";

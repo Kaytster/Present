@@ -62,33 +62,11 @@ namespace Present.Pages.Dashboard
                     return RedirectToPage("/Login/Username");
                 }
 
-                FirstName = reader.GetString(0);
-                LastName = reader.GetString(1);
-                //UserId = reader.IsDBNull(0) ? string.Empty : reader.GetString(0);
-                //FirstName = reader.GetString(1);
-                //LastName = reader.GetString(2);
-                //UniEmail = reader.GetString(3);
+                UserId = reader.IsDBNull(0) ? string.Empty : reader.GetValue(0)?.ToString() ?? string.Empty;
+                FirstName = reader.IsDBNull(1) ? string.Empty : reader.GetString(1);
+                LastName = reader.IsDBNull(2) ? string.Empty : reader.GetString(2);
+                UniEmail = reader.IsDBNull(3) ? string.Empty : reader.GetString(3);
             }
-
-            //using (var attendCmd = connection.CreateCommand())
-            //{
-            //    attendCmd.CommandText = """
-            //        SELECT "SessionDate", "Status"
-            //        FROM "AttendanceLog"
-            //        WHERE "AccountID" = $accountId
-            //        ORDER BY "SessionDate" DESC;
-            //        """;
-            //    attendCmd.Parameters.AddWithValue("$accountId", AccountId);
-
-            //    using var attendReader = attendCmd.ExecuteReader();
-            //    while (attendReader.Read())
-            //    {
-            //        Logs.Add(new AttendanceRow
-            //        {
-            //            SessionDate = attendReader.IsDBNull(0) ? string.Empty : attendReader.GetString(0),
-            //            Status = attendReader.IsDBNull(1) ? string.Empty : attendReader.GetString(1)
-            //        });
-            //    }
 
 
             using (var recentCmd = connection.CreateCommand())
@@ -200,62 +178,5 @@ namespace Present.Pages.Dashboard
             public string ClassId { get; set; } = string.Empty;
         } 
 
-
-
-        //private readonly string _connectionString;
-
-        //public StudentDashModel(IConfiguration configuration)
-        //{
-        //    _connectionString = configuration.GetConnectionString("PresentDb")
-        //        ?? throw new InvalidOperationException("Missing connection string.");
-        //}
-
-        //public List<AttendanceRow> Logs { get; } = [];
-
-        //public void OnGet()
-        //{
-        //    using var connection = new SqliteConnection(_connectionString);
-        //    connection.Open();
-
-        //    using var pragmaCmd = connection.CreateCommand();
-        //    pragmaCmd.CommandText = "PRAGMA foreign_keys = ON;";
-        //    pragmaCmd.ExecuteNonQuery();
-
-        //    using var cmd = connection.CreateCommand();
-        //    cmd.CommandText = """ 
-        //            SELECT
-        //                al."LogID",
-        //                u."FirstName" || ' ' || u."LastName" AS StudentName,
-        //                al."TimeLogged",
-        //                al."Type",
-        //                al."ModuleID",
-        //                al."ClassID"
-        //            FROM "AttendanceLog" al
-        //            INNER JOIN "User" u ON al."AccountID" = u."AccountID"
-        //            ORDER BY al."TimeLogged" DESC, al."LogID" DESC;
-        //            """;
-
-        //    using var reader = cmd.ExecuteReader();
-        //    while (reader.Read())
-        //    {
-        //        Logs.Add(new AttendanceRow(
-        //            LogId: reader.GetInt32(0),
-        //            StudentName: reader.GetString(1),
-        //            TimeLogged: reader.GetString(2),
-        //            Type: reader.GetString(3),
-        //            ModuleId: reader.GetInt32(4),
-        //            ClassId: reader.GetInt32(5)
-        //        ));
-        //    }
-        //}
-
-        //public record AttendanceRow(
-        //    int LogId,
-        //    string StudentName,
-        //    string TimeLogged,
-        //    string Type,
-        //    int ModuleId,
-        //    int ClassId
-        //    );
     }
 

@@ -11,7 +11,6 @@
 <head>
 	<link rel="stylesheet" href="~/css/Checkin.css" asp-append-version="true" />
 </head>
-<h1>CODE</h1>
 
 <div class="checkin">
 	<div class="card">
@@ -20,46 +19,9 @@
 			<small id="timerText">Refreshing in <span id="secondsLeft">@Model.SecondsRemaining</span>s</small>
 		</div>
 		<div class="card-body">
-			@* <form asp-action="Login" class="codeForm"> *@
-			@* <label @* asp-for="username"  class="form-label" style="font-size: 20px;">Code</label> *@
-			<div class="mb-3 code-box">
-				@* <input type="text" *@
-				@* 	   id="code" *@
-				@* 	   name="code" *@
-				@* 	   class="form-control" *@
-				@* 	   style="font-size: 20px;" /> *@
-				@* <input type="text" *@
-				@* 	   id="code" *@
-				@* 	   name="code" *@
-				@* 	   class="form-control" *@
-				@* 	   style="font-size: 20px;" /> *@
-				@* <input type="text" *@
-				@* 	   id="code" *@
-				@* 	   name="code" *@
-				@* 	   class="form-control" *@
-				@* 	   style="font-size: 20px;" /> *@
-				@* <input type="text" *@
-				@* 	   id="code" *@
-				@* 	   name="code" *@
-				@* 	   class="form-control" *@
-				@* 	   style="font-size: 20px;" /> *@
-				@* <input type="text" *@
-				@* 	   id="code" *@
-				@* 	   name="code" *@
-				@* 	   class="form-control" *@
-				@* 	   style="font-size: 20px;" /> *@
-				@* <input type="text" *@
-				@* 	   id="code" *@
-				@* 	   name="code" *@
-				@* 	   class="form-control" *@
-				@* 	   style="font-size: 20px;" /> *@
 
-				@* <p style="font-size: 50px; padding-right: 15px;">1</p> *@
-				@* <p style="font-size: 50px; padding-right: 15px;">2</p> *@
-				@* <p style="font-size: 50px; padding-right: 15px;">3</p> *@
-				@* <p style="font-size: 50px; padding-right: 15px;">4</p> *@
-				@* <p style="font-size: 50px; padding-right: 15px;">5</p> *@
-				@* <p style="font-size: 50px;">6</p> *@
+			<div class="mb-3 code-box">
+			
 				@for (int i = 0; i < digits.Length; i++)
 				{
 					var paddingStyle = i < digits.Length - 1 ? "padding-right: 15px;" : string.Empty;
@@ -67,10 +29,6 @@
 				}
 
 				</div>
-				@* <div class="mb-3"> *@
-				@* 	<a class="next btn" asp-page="/Dashboard/StudentDash">Check in</a> *@
-				@* </div> *@
-			@* </form> *@
 		</div>
 	</div>
 </div>
