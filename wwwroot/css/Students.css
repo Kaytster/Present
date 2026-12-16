@@ -1,116 +1,153 @@
-﻿.students-page {
-    background-color: #e4f2eb;
-    padding: 28px;
+﻿:root {
+    --Honeydew: #E3F5ED; /* Background */
+    --Chartreuse: #C3F73A;
+    --LightGreen: #95E06C;
+    --MintLeaf: #68B684;
+    --SteelAzure: #094D92;
+    --CoffeeBean: #1C1018; /* Text */
+}
+
+html {
+    font-size: 100%;
+}
+
+body {
+    background-color: var(--Honeydew);
+    color: var(--CoffeeBean);
+    line-height: 1.5;
+    margin: 0;
+}
+
+:focus-visible {
+    outline: 3px solid var(--SteelAzure);
+    outline-offset: 2px;
+}
+
+.students-page {
+    background-color: var(--Honeydew);
+    color: var(--CoffeeBean);
+    padding: 1.75rem;
     border-radius: 12px;
 }
 
 .students-header {
-    margin-bottom: 20px;
+    margin-bottom: 1.25rem;
 }
 
 .students-title {
-    margin: 0 0 6px 0;
-    font-size: 2rem;
+    margin: 0 0 0.35rem 0;
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
     font-weight: 700;
-    color: #111827;
+    color: var(--CoffeeBean);
 }
 
 .students-subtitle {
     margin: 0;
-    color: #4b5563;
+    color: var(--CoffeeBean);
     font-size: 0.95rem;
+    max-width: 65ch;
 }
 
 .kpi-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 18px;
-    margin-bottom: 18px;
+    gap: 1.125rem;
+    margin-bottom: 1.125rem;
 }
 
 .kpi-card {
-    background-color: #ffffff;
-    border: 1px solid #d4e4dc;
+    background-color: #FFFFFF;
+    color: var(--CoffeeBean);
+    border: 1.5px solid #B6D6C7;
     border-radius: 12px;
-    padding: 18px 22px;
+    padding: 1.125rem 1.35rem;
+    box-shadow: 0 4px 12px rgba(28, 16, 24, 0.05);
 }
 
 .kpi-card--highlight {
-    border: 2px solid #0b3b8c;
+    border: 2px solid var(--SteelAzure);
 }
 
 .kpi-label {
     font-size: 0.9rem;
-    color: #4b5563;
-    margin-bottom: 6px;
+    font-weight: 600;
+    color: var(--CoffeeBean);
+    margin-bottom: 0.35rem;
 }
 
 .kpi-value {
     font-size: 2rem;
     font-weight: 700;
-    color: #111827;
+    color: var(--CoffeeBean);
     line-height: 1.1;
 }
 
 .filter-card {
-    background-color: #ffffff;
-    border: 1px solid #d4e4dc;
+    background-color: #FFFFFF;
+    color: var(--CoffeeBean);
+    border: 1.5px solid #B6D6C7;
     border-radius: 12px;
-    padding: 18px 22px;
-    margin-bottom: 18px;
+    padding: 1.125rem 1.35rem;
+    margin-bottom: 1.125rem;
     display: grid;
-    grid-template-columns: 1fr 240px;
-    gap: 18px;
+    grid-template-columns: minmax(0, 1fr) 240px;
+    gap: 1.125rem;
     align-items: end;
+    box-shadow: 0 4px 12px rgba(28, 16, 24, 0.05);
 }
 
 .filter-field {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 0.35rem;
 }
 
 .filter-label {
-    font-size: 0.9rem;
+    font-size: 0.92rem;
     font-weight: 700;
-    color: #111827;
+    color: var(--CoffeeBean);
 }
 
 .filter-control {
-    height: 42px;
-    padding: 8px 12px;
+    min-height: 44px;
+    padding: 0.5rem 0.75rem;
     border-radius: 8px;
-    border: 1.5px solid #0b3b8c;
-    background-color: #ffffff;
-    color: #111827;
+    border: 2px solid var(--SteelAzure);
+    background-color: #FFFFFF;
+    color: var(--CoffeeBean);
     font-size: 0.95rem;
 }
 
 .table-card {
-    background-color: #ffffff;
-    border: 1px solid #d4e4dc;
+    background-color: #FFFFFF;
+    color: var(--CoffeeBean);
+    border: 1.5px solid #B6D6C7;
     border-radius: 12px;
     overflow: hidden;
+    box-shadow: 0 4px 12px rgba(28, 16, 24, 0.05);
 }
 
 .table-card-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 16px 22px;
-    border-bottom: 1px solid #e5e7eb;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    padding: 1rem 1.35rem;
+    border-bottom: 1px solid #D8EAE1;
 }
 
 .table-card-title {
     margin: 0;
     font-size: 1.15rem;
     font-weight: 700;
-    color: #111827;
+    color: var(--CoffeeBean);
 }
 
 .table-card-count {
-    font-size: 0.88rem;
-    color: #4b5563;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--CoffeeBean);
 }
 
 .students-table {
@@ -120,19 +157,19 @@
 
     .students-table th {
         text-align: left;
-        font-size: 0.85rem;
+        font-size: 0.88rem;
         font-weight: 700;
-        color: #111827;
-        padding: 12px 22px;
-        border-bottom: 1px solid #e5e7eb;
-        background-color: #ffffff;
+        color: var(--CoffeeBean);
+        padding: 0.75rem 1.35rem;
+        border-bottom: 1px solid #D8EAE1;
+        background-color: var(--Honeydew);
     }
 
     .students-table td {
-        padding: 14px 22px;
-        border-bottom: 1px solid #eef2f0;
+        padding: 0.875rem 1.35rem;
+        border-bottom: 1px solid #EEF4F0;
         vertical-align: middle;
-        color: #111827;
+        color: var(--CoffeeBean);
         font-size: 0.92rem;
     }
 
@@ -143,17 +180,18 @@
 .student-cell {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 0.75rem;
 }
 
 .student-avatar {
     width: 40px;
     height: 40px;
     border-radius: 50%;
-    background-color: #e4f2eb;
-    color: #1e6038;
+    background-color: var(--Honeydew);
+    border: 1.5px solid var(--MintLeaf);
+    color: var(--CoffeeBean);
     font-weight: 700;
-    font-size: 0.85rem;
+    font-size: 0.88rem;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -162,33 +200,34 @@
 
 .student-name {
     font-weight: 700;
-    color: #111827;
+    color: var(--CoffeeBean);
 }
 
 .student-sub {
-    font-size: 0.8rem;
-    color: #6b7280;
+    font-size: 0.85rem;
+    color: var(--CoffeeBean);
 }
 
 .attendance-top {
-    margin-bottom: 6px;
-    font-size: 0.88rem;
+    margin-bottom: 0.35rem;
+    font-size: 0.9rem;
 }
 
 .attendance-pct {
     font-weight: 700;
-    color: #111827;
+    color: var(--CoffeeBean);
 }
 
 .attendance-sessions {
-    color: #6b7280;
+    color: var(--CoffeeBean);
 }
 
 .mini-progress-track {
     position: relative;
     width: 140px;
-    height: 8px;
-    background-color: #e5e7eb;
+    max-width: 100%;
+    height: 10px;
+    background-color: #DCECE4;
     border-radius: 999px;
     overflow: hidden;
 }
@@ -202,60 +241,69 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 6px 14px;
+    min-height: 40px;
+    padding: 0.4rem 0.9rem;
     border-radius: 8px;
-    border: 1.5px solid #0b3b8c;
-    background-color: #ffffff;
-    color: #0b3b8c;
-    font-size: 0.88rem;
-    font-weight: 600;
+    border: 2px solid var(--SteelAzure);
+    background-color: #FFFFFF;
+    color: var(--SteelAzure);
+    font-size: 0.9rem;
+    font-weight: 700;
     text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
 }
 
     .btn-edit-student:hover {
-        background-color: #0b3b8c;
-        color: #ffffff;
+        background-color: var(--SteelAzure);
+        color: #FFFFFF;
     }
 
 .table-footer {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 14px 22px;
-    border-top: 1px solid #e5e7eb;
-    background-color: #fafcfb;
-    gap: 12px;
+    padding: 0.875rem 1.35rem;
+    border-top: 1px solid #D8EAE1;
+    background-color: var(--Honeydew);
+    gap: 0.75rem;
     flex-wrap: wrap;
 }
 
 .footer-note {
-    font-size: 0.85rem;
-    color: #4b5563;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--CoffeeBean);
 }
 
 .pagination-group {
     display: flex;
-    gap: 8px;
+    gap: 0.5rem;
 }
 
 .page-btn {
-    padding: 6px 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 0.4rem 0.9rem;
     border-radius: 8px;
-    border: 1px solid #cbd5e1;
-    background-color: #ffffff;
-    color: #111827;
-    font-size: 0.88rem;
+    border: 1.5px solid #9FC4B3;
+    background-color: #FFFFFF;
+    color: var(--CoffeeBean);
+    font-size: 0.9rem;
     font-weight: 600;
     text-decoration: none;
 }
 
 .page-btn--active {
-    border-color: #0b3b8c;
-    color: #0b3b8c;
+    border-color: var(--SteelAzure);
+    color: var(--SteelAzure);
+    font-weight: 700;
 }
 
 .page-btn--disabled {
-    color: #9ca3af;
+    color: #5C5258;
+    background-color: #EBF4F0;
     pointer-events: none;
 }
 
@@ -263,5 +311,16 @@
     .kpi-grid,
     .filter-card {
         grid-template-columns: 1fr;
+    }
+
+    .students-table {
+        display: block;
+        overflow-x: auto;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .btn-edit-student {
+        transition: none;
     }
 }

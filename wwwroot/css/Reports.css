@@ -1,147 +1,215 @@
-﻿.reports-page {
-    background-color: #e4f2eb;
-    padding: 28px;
+﻿html {
+    font-size: 100%;
+}
+
+body {
+    background-color: var(--Honeydew);
+    color: var(--CoffeeBean);
+    line-height: 1.5;
+    margin: 0;
+}
+
+:focus-visible {
+    outline: 3px solid var(--SteelAzure);
+    outline-offset: 2px;
+}
+
+.reports-page {
+    background-color: var(--Honeydew);
+    color: var(--CoffeeBean);
+    padding: 1.75rem;
     border-radius: 12px;
 }
 
 .report-card {
-    background-color: #ffffff;
-    border: 1px solid #d4e4dc;
+    background-color: #FFFFFF;
+    color: var(--CoffeeBean);
+    border: 1.5px solid #B6D6C7;
     border-radius: 14px;
-    padding: 28px;
+    padding: 1.75rem;
     max-width: 780px;
+    box-shadow: 0 4px 12px rgba(28, 16, 24, 0.05);
 }
 
 .report-card-title {
-    margin: 0 0 22px 0;
-    font-size: 1.5rem;
+    margin: 0 0 1.35rem 0;
+    font-size: clamp(1.35rem, 2.5vw, 1.65rem);
     font-weight: 700;
-    color: #111827;
+    color: var(--CoffeeBean);
 }
 
 .form-grid-2 {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px 24px;
-    margin-bottom: 18px;
+    gap: 1.125rem 1.5rem;
+    margin-bottom: 1.125rem;
 }
 
 .date-range-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.625rem;
 }
 
 .field-group {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 0.4rem;
 }
 
 .field-label {
-    font-size: 0.9rem;
+    font-size: 0.92rem;
     font-weight: 700;
-    color: #111827;
+    color: var(--CoffeeBean);
 }
 
 .field-control {
-    height: 44px;
-    padding: 8px 12px;
+    min-height: 44px;
+    padding: 0.5rem 0.75rem;
     font-size: 0.95rem;
-    color: #111827;
-    background-color: #ffffff;
-    border: 1.5px solid #0b3b8c;
+    color: var(--CoffeeBean);
+    background-color: #FFFFFF;
+    border: 2px solid var(--SteelAzure);
     border-radius: 8px;
 }
 
 .format-group {
     display: flex;
-    gap: 10px;
+    gap: 0.625rem;
     flex-wrap: wrap;
-    margin-bottom: 20px;
+    margin-bottom: 1.25rem;
 }
 
 .format-radio {
-    display: none;
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
 }
 
 .format-pill {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    padding: 9px 16px;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0.55rem 1rem;
     border-radius: 8px;
-    border: 1.5px solid #0b3b8c;
-    background-color: #ffffff;
-    color: #0b3b8c;
-    font-weight: 600;
-    font-size: 0.92rem;
+    border: 2px solid var(--SteelAzure);
+    background-color: #FFFFFF;
+    color: var(--CoffeeBean);
+    font-weight: 700;
+    font-size: 0.95rem;
     cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
 }
 
+    .format-pill:hover {
+        background-color: var(--Honeydew);
+    }
+
 .format-radio:checked + .format-pill {
-    background-color: #0b3b8c;
-    color: #ffffff;
+    background-color: var(--SteelAzure);
+    color: #FFFFFF;
+}
+
+.format-radio:focus-visible + .format-pill {
+    outline: 3px solid var(--SteelAzure);
+    outline-offset: 2px;
 }
 
 .checkbox-list {
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    margin-bottom: 24px;
+    gap: 0.65rem;
+    margin-bottom: 1.5rem;
 }
 
 .checkbox-item {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
+    gap: 0.65rem;
+    min-height: 36px;
     font-size: 0.95rem;
-    color: #111827;
+    font-weight: 600;
+    color: var(--CoffeeBean);
     cursor: pointer;
 }
 
     .checkbox-item input[type="checkbox"] {
-        width: 18px;
-        height: 18px;
-        accent-color: #0b3b8c;
+        width: 20px;
+        height: 20px;
+        accent-color: var(--SteelAzure);
+        cursor: pointer;
     }
 
 .report-actions {
     display: flex;
-    gap: 12px;
+    gap: 0.75rem;
     flex-wrap: wrap;
 }
 
 .btn-generate {
-    background-color: #0b3b8c;
-    color: #ffffff;
-    border: 1.5px solid #0b3b8c;
+    background-color: var(--SteelAzure);
+    color: #FFFFFF;
+    border: 2px solid var(--SteelAzure);
     border-radius: 8px;
-    padding: 10px 18px;
+    padding: 0.65rem 1.25rem;
+    min-height: 44px;
     font-size: 0.95rem;
     font-weight: 600;
     cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
 }
 
+    .btn-generate:hover {
+        background-color: #06386B;
+        border-color: #06386B;
+        color: #FFFFFF;
+    }
+
 .btn-reset {
-    background-color: #ffffff;
-    color: #111827;
-    border: 1.5px solid #0b3b8c;
+    background-color: #FFFFFF;
+    color: var(--CoffeeBean);
+    border: 2px solid var(--SteelAzure);
     border-radius: 8px;
-    padding: 10px 18px;
+    padding: 0.65rem 1.25rem;
+    min-height: 44px;
     font-size: 0.95rem;
     font-weight: 600;
     text-decoration: none;
     display: inline-flex;
     align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease, color 0.2s ease;
 }
 
+    .btn-reset:hover {
+        background-color: var(--Honeydew);
+        color: var(--CoffeeBean);
+    }
+
 .report-summary {
-    margin-top: 20px;
-    padding: 14px 16px;
-    background-color: #f3f8f5;
-    border: 1px solid #c8ded2;
+    margin-top: 1.25rem;
+    padding: 0.9rem 1rem;
+    background-color: var(--Honeydew);
+    border: 1.5px solid var(--MintLeaf);
     border-radius: 8px;
-    color: #111827;
-    font-size: 0.92rem;
+    color: var(--CoffeeBean);
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+@media (max-width: 640px) {
+    .form-grid-2,
+    .date-range-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .format-pill,
+    .btn-generate,
+    .btn-reset {
+        transition: none;
+    }
 }
