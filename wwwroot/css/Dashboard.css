@@ -1,81 +1,169 @@
-﻿.checkin {
-    background-color: var(--SteelAzure);
-    width: 200px;
-    font-size: 15px;
-}
-.checkin:hover {
-    background-color: #2a7fd5;
-    transition: 0.5s;
+﻿html {
+    font-size: 100%;
 }
 
-.title-line, .stats {
+body {
+    background-color: var(--Honeydew);
+    color: var(--CoffeeBean);
+    line-height: 1.5;
+    margin: 0;
+}
+
+:focus-visible {
+    outline: 3px solid var(--SteelAzure);
+    outline-offset: 2px;
+}
+
+.dashboard {
+    background-color: var(--Honeydew);
+    color: var(--CoffeeBean);
+    padding: 1.25rem 1.75rem 2.5rem 1.75rem;
+}
+
+.checkin {
+    background-color: var(--SteelAzure);
+    color: #FFFFFF;
+    border: 2px solid var(--SteelAzure);
+    border-radius: 10px;
+    min-width: 200px;
+    min-height: 42px;
+    padding: 0.45rem 0.9rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}
+
+    .checkin:hover {
+        background-color: #06386B;
+        border-color: #06386B;
+        color: #FFFFFF;
+        transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+.title-line,
+.stats {
     display: flex;
     justify-content: space-between;
+    align-items: stretch;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.title-line {
     align-items: center;
+    margin-bottom: 1.25rem;
 }
 
 .stats > .card {
-    width: 250px;
+    flex: 1 1 220px;
+    min-width: 200px;
+    background-color: #FFFFFF;
+    color: var(--CoffeeBean);
+    border: 1.5px solid #B6D6C7;
+    border-radius: 14px;
 }
 
-.main > .row > .col-6 > .card, .main > .row > .col-4 > .card {
-    width: 100%;
-    margin-bottom: 20px;
-}
 .main > .row {
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 1.25rem;
 }
 
+    .main > .row > .col-6 > .card,
+    .main > .row > .col-7 > .card,
+    .main > .row > .col-4 > .card {
+        width: 100%;
+        margin-bottom: 1.25rem;
+        background-color: #FFFFFF;
+        color: var(--CoffeeBean);
+        border: 1.5px solid #B6D6C7;
+        border-radius: 14px;
+    }
+
 .stat-icon {
-    width: 40px;
-    height: 40px;
+    width: 42px;
+    height: 42px;
     border-radius: 50%;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
 }
+
 .stat-icon--lime {
     background-color: var(--Chartreuse);
 }
+
 .stat-icon--green {
-    background-color: #609e21;
+    background-color: var(--MintLeaf);
 }
+
 .stat-icon--red {
-    background-color: #fe361b;
+    background-color: #FDE2DE;
 }
+
 .stat-icon--orange {
-    background-color: #eea20c;
+    background-color: var(--LightGreen);
 }
+
 .stat-icon img {
     width: 20px;
+    height: 20px;
     object-fit: contain;
-    border-radius: 0; 
+    border-radius: 0;
 }
 
 .stat-title {
-    font-size: 10px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--CoffeeBean);
 }
+
 .stat-subtitle {
-    font-size: 20px;
+    font-size: 1.35rem;
     font-weight: 700;
+    color: var(--CoffeeBean);
+    line-height: 1.2;
 }
 
 .status {
     border-radius: 20px;
-    background-color: red;
-    font-size: 10px; 
+    background-color: var(--Honeydew);
+    color: var(--CoffeeBean);
+    border: 1px solid rgba(28, 16, 24, 0.25);
+    font-size: 0.85rem;
+    font-weight: 700;
     text-align: center;
-    padding: 5px;
-}
-.status > .row > .col-7 > .card {
-    margin-bottom: 10px;
+    padding: 0.3rem 0.75rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 }
 
-/*table {
-    width: 100px;
-    border-color: red;
-    border-width: 10px;
-}*/
+    .status > .row > .col-7 > .card {
+        margin-bottom: 0.65rem;
+    }
+
+.progress {
+    background-color: #E2ECE7;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    background-color: var(--SteelAzure);
+    height: 100%;
+    border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .checkin,
+    .checkin:hover {
+        transition: none;
+    }
+}
