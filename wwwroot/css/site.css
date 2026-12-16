@@ -194,3 +194,36 @@ body {
         transition: none;
     }
 }
+
+.page-top-bar {
+    display: flex;
+    align-items: center;
+    margin-bottom: 0.75rem;
+}
+
+.btn-back-nav {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 40px;
+    padding: 0.4rem 0.85rem;
+    border-radius: 8px;
+    border: 2px solid var(--SteelAzure);
+    background-color: #FFFFFF;
+    color: var(--CoffeeBean);
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+    .btn-back-nav:hover {
+        background-color: var(--Honeydew);
+        color: var(--CoffeeBean);
+    }
+
+@media (prefers-reduced-motion: reduce) {
+    .btn-back-nav {
+        transition: none;
+    }
+}
