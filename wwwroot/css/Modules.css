@@ -1,6 +1,23 @@
-﻿.modules-page {
-    background-color: #e4f2eb;
-    padding: 28px;
+﻿html {
+    font-size: 100%;
+}
+
+body {
+    background-color: var(--Honeydew);
+    color: var(--CoffeeBean);
+    line-height: 1.5;
+    margin: 0;
+}
+
+:focus-visible {
+    outline: 3px solid var(--SteelAzure);
+    outline-offset: 2px;
+}
+
+.modules-page {
+    background-color: var(--Honeydew);
+    color: var(--CoffeeBean);
+    padding: 1.75rem;
     border-radius: 12px;
 }
 
@@ -8,93 +25,101 @@
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    gap: 16px;
-    margin-bottom: 24px;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
     flex-wrap: wrap;
 }
 
 .modules-title {
-    margin: 0 0 6px 0;
-    font-size: 2rem;
+    margin: 0 0 0.35rem 0;
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
     font-weight: 700;
-    color: #111827;
+    color: var(--CoffeeBean);
 }
 
 .modules-subtitle {
     margin: 0;
-    color: #4b5563;
+    color: var(--CoffeeBean);
     font-size: 0.95rem;
 }
 
 .sort-select {
-    background-color: #ffffff;
-    border: 1px solid #1f2937;
+    background-color: #FFFFFF;
+    border: 2px solid var(--SteelAzure);
     border-radius: 8px;
-    padding: 8px 14px;
+    padding: 0.5rem 0.875rem;
+    min-height: 44px;
     font-size: 0.95rem;
-    color: #111827;
+    font-weight: 600;
+    color: var(--CoffeeBean);
+    cursor: pointer;
 }
 
 .modules-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-    gap: 20px;
+    gap: 1.25rem;
 }
 
 .module-card {
-    background-color: #ffffff;
-    border: 1px solid #c8ded2;
+    background-color: #FFFFFF;
+    color: var(--CoffeeBean);
+    border: 1.5px solid #B6D6C7;
     border-radius: 14px;
-    padding: 20px;
+    padding: 1.25rem;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 16px;
+    gap: 1rem;
+    box-shadow: 0 4px 12px rgba(28, 16, 24, 0.05);
 }
 
 .module-code {
-    font-size: 0.8rem;
-    color: #6b7280;
-    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--CoffeeBean);
+    font-weight: 700;
+    letter-spacing: 0.02em;
 }
 
 .module-name {
-    margin: 2px 0 0 0;
+    margin: 0.15rem 0 0 0;
     font-size: 1.25rem;
     font-weight: 700;
-    color: #111827;
+    color: var(--CoffeeBean);
 }
 
 .module-meta {
-    color: #4b5563;
+    color: var(--CoffeeBean);
     font-size: 0.9rem;
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 0.25rem;
 }
 
 .attendance-row-top {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    gap: 8px;
-    margin-bottom: 8px;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
     font-size: 0.9rem;
 }
 
 .attendance-label {
-    color: #4b5563;
+    color: var(--CoffeeBean);
+    font-weight: 600;
 }
 
 .attendance-summary {
     font-weight: 700;
-    color: #111827;
+    color: var(--CoffeeBean);
 }
 
 .progress-track {
     width: 100%;
-    height: 8px;
-    background-color: #e5e7eb;
+    height: 10px;
+    background-color: #DCECE4;
     border-radius: 999px;
     overflow: hidden;
 }
@@ -105,30 +130,54 @@
 }
 
 .module-actions {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    margin-top: 4px;
+    display: flex;
+    gap: 0.625rem;
+    margin-top: 0.25rem;
 }
 
 .btn-outline-action,
 .btn-primary-action {
+    flex: 1 1 auto;
     text-align: center;
     text-decoration: none;
-    padding: 9px 12px;
+    padding: 0.6rem 0.875rem;
+    min-height: 44px;
     border-radius: 8px;
-    font-size: 0.9rem;
+    font-size: 0.95rem;
     font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .btn-outline-action {
-    background-color: #ffffff;
-    color: #111827;
-    border: 1px solid #cbd5e1;
+    background-color: #FFFFFF;
+    color: var(--CoffeeBean);
+    border: 2px solid var(--SteelAzure);
 }
 
+    .btn-outline-action:hover {
+        background-color: var(--Honeydew);
+        color: var(--CoffeeBean);
+    }
+
 .btn-primary-action {
-    background-color: #0b3b8c;
-    color: #ffffff;
-    border: 1px solid #0b3b8c;
+    background-color: var(--SteelAzure);
+    color: #FFFFFF;
+    border: 2px solid var(--SteelAzure);
+}
+
+    .btn-primary-action:hover {
+        background-color: #06386B;
+        border-color: #06386B;
+        color: #FFFFFF;
+    }
+
+@media (prefers-reduced-motion: reduce) {
+    .btn-outline-action,
+    .btn-primary-action {
+        transition: none;
+    }
 }

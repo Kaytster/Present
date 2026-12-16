@@ -107,7 +107,7 @@ namespace Present.Pages.Attendance
             }
             catch
             {
-                // Keep "All" defaults if a table or column name differs.
+               
             }
         }
 

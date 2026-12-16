@@ -18,7 +18,6 @@
 <head>
 	<link rel="stylesheet" href="~/css/Dashboard.css" asp-append-version="true" />
 </head>
-<h1>Student Dash</h1>
 
 <div class="dashboard">
 	<section class="header">
@@ -124,28 +123,28 @@
 						<div class="row">
 							<div class="col">
 								<p style="font-size: 10px; margin: 0;">Start</p>
-								<p style="font-size: 15px; margin: 0;">{Start}</p>
+								<p style="font-size: 15px; margin: 0;">10:00:00</p>
 							</div>
 							<div class="col">
-								<p style="font-size: 15px; margin: 0;">{Module}, {LectureNo.}</p>
-								<p style="font-size: 10px; margin: 0;">{RoomNo.} · {StaffName} · {Start}-{Finish}</p>
+								<p style="font-size: 15px; margin: 0;">Introduction to Programming, Lecture 2</p>
+								<p style="font-size: 10px; margin: 0;">Room 10001 · Dr. Kevin Minion</p>
 							</div>
 							<div class="col">
-								<div class="status" style="background-color: #609e21">Present, checked in at {time}</div>
+								<div class="status" style="background-color: #609e21">Present, checked in at 10:01:00</div>
 							</div>
 						</div>
 						<hr />
 						<div class="row">
 							<div class="col">
 								<p style="font-size: 10px; margin: 0;">Start</p>
-								<p style="font-size: 15px; margin: 0;">{Start}</p>
+								<p style="font-size: 15px; margin: 0;">11:00:00</p>
 							</div>
 							<div class="col">
-								<p style="font-size: 15px; margin: 0;">{Module}, {LectureNo.}</p>
-								<p style="font-size: 10px; margin: 0;">{RoomNo.} · {StaffName} · {Start}-{Finish}</p>
+								<p style="font-size: 15px; margin: 0;">Web Development, Lecture 3</p>
+								<p style="font-size: 10px; margin: 0;">1050 · Dr. Stuart Minion</p>
 							</div>
 							<div class="col">
-								<div class="status" style="background-color: #609e21">Present, checked in at {time}</div>
+								<div class="status" style="background-color: #609e21">Present, checked in at 11:05:51</div>
 							</div>
 						</div>
 					</div>
@@ -157,28 +156,28 @@
 						<div class="row">
 							<div class="col">
 								<p style="font-size: 10px; margin: 0;">Start</p>
-								<p style="font-size: 15px; margin: 0;">{Start}</p>
+								<p style="font-size: 15px; margin: 0;">10:00:00</p>
 							</div>
 							<div class="col">
-								<p style="font-size: 15px; margin: 0;">{Module}, {LectureNo.}</p>
-								<p style="font-size: 10px; margin: 0;">{RoomNo.} · {StaffName} · {Start}-{Finish}</p>
+								<p style="font-size: 15px; margin: 0;">Introduction to Programming, Lecture 2</p>
+								<p style="font-size: 10px; margin: 0;">Room 10001 · Dr. Kevin Minion</p>
 							</div>
 							<div class="col">
-								<p style="font-size: 10px; margin: 0;">in {2 days}</p>
+								<p style="font-size: 10px; margin: 0;">in 2 days</p>
 							</div>
 						</div>
 						<hr />
 						<div class="row">
 							<div class="col">
 								<p style="font-size: 10px; margin: 0;">Start</p>
-								<p style="font-size: 15px; margin: 0;">{Start}</p>
+								<p style="font-size: 15px; margin: 0;">11:00:00</p>
 							</div>
 							<div class="col">
-								<p style="font-size: 15px; margin: 0;">{Module}, {LectureNo.}</p>
-								<p style="font-size: 10px; margin: 0;">{RoomNo.} · {StaffName} · {Start}-{Finish}</p>
+								<p style="font-size: 15px; margin: 0;">Web Development, Lecture 3</p>
+								<p style="font-size: 10px; margin: 0;">1050 · Dr. Stuart Minion</p>
 							</div>
 							<div class="col">
-								<p style="font-size: 10px; margin: 0;">in {7 days}</p>
+								<p style="font-size: 10px; margin: 0;">in 4 days</p>
 							</div>
 						</div>
 					</div>
@@ -186,35 +185,6 @@
 				<div class="card">
 					<div class="card-body">
 						<p> Recent</p>
-						@* <div class="row" style="display: flex; justify-content: space-between;"> *@
-						@* 	<div class="col"> *@
-						@* 		<p style="font-size: 15px; margin: 0;">{Module}, {LectureNo.}</p> *@
-						@* 		<p style="font-size: 10px; margin: 0;">{RoomNo.} · {StaffName} · {Start}-{Finish}</p> *@
-						@* 	</div> *@
-						@* 	<div class="col"> *@
-						@* 		<div class="status" style="background-color: #609e21">Present</div> *@
-						@* 	</div> *@
-						@* </div> *@
-						@* <hr /> *@
-						@* <div class="row" style="display: flex; justify-content: space-between;"> *@
-						@* 	<div class="col"> *@
-						@* 		<p style="font-size: 15px; margin: 0;">{Module}, {LectureNo.}</p> *@
-						@* 		<p style="font-size: 10px; margin: 0;">{RoomNo.} · {StaffName} · {Start}-{Finish}</p> *@
-						@* 	</div> *@
-						@* 	<div class="col"> *@
-						@* 		<div class="status" style="background-color: #fe361b">Late</div> *@
-						@* 	</div> *@
-						@* </div> *@
-						@* <hr /> *@
-						@* <div class="row" style="display: flex; justify-content: space-between;"> *@
-						@* 	<div class="col"> *@
-						@* 		<p style="font-size: 15px; margin: 0;">{Module}, {LectureNo.}</p> *@
-						@* 		<p style="font-size: 10px; margin: 0;">{RoomNo.} · {StaffName} · {Start}-{Finish}</p> *@
-						@* 	</div> *@
-						@* 	<div class="col"> *@
-						@* 		<div class="status" style="background-color: #eea20c">Excused</div> *@
-						@* 	</div> *@
-						@* </div> *@
 
 						@foreach (var s in Model.RecentSessions)
 						{
@@ -255,7 +225,7 @@
 							</div>
 						</div>
 
-						<p>{session} has started</p>
+						<p>Lecture 2 has started</p>
 					</div>
 				</div>
 				<div class="card">
@@ -265,35 +235,24 @@
 							<span>@topModule.ModuleName</span>
 							<span>@topModule.Percentage% · @topModule.Attended/@topModule.Total</span>
 						</div>
-						<div class="progress" style="height: 8px; margin-bottom: 12px;">
+						<div class="progress w-100" style="height: 8px; margin-bottom: 12px;">
 							<div class="progress-bar" style="width: @topModule.Percentage%;"></div>
 						</div>
-						@* <div class="row" style="margin-bottom: 10px;"> *@
-						@* 	<div class="col" style="display: flex; justify-content: space-between;"> *@
-						@* 		<p style="font-size: 10px;">{Module}</p> *@
-						@* 		<p style="font-size: 10px;">{Percentage}% · {Attended}/{Total} </p> *@
-						@* 	</div> *@
-						@* 	<div class="progress px-0" style="height: 10px;"> *@
-						@* 		<div class="progress-bar" role="progressbar" style="width: 25%;" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"></div> *@
-						@* 	</div> @*Width changes based on value, so 88% attendance = 88% width.*@ 
-						@* </div> *@
-						<div class="row" style="margin-bottom: 10px;">
-							<div class="col" style="display: flex; justify-content: space-between;">
-								<p style="font-size: 10px;">{Module}</p>
-								<p style="font-size: 10px;">{Percentage}% · {Attended}/{Total} </p>
-							</div>
-							<div class="progress px-0" style="height: 10px;">
-								<div class="progress-bar" role="progressbar" style="width: 25%;" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"></div>
-							</div> @*Width changes based on value, so 88% attendance = 88% width.*@
+
+						<div style="display: flex; justify-content: space-between; font-size: 13px;">
+							<span>Web Development</span>
+							<span>100% · 4/4</span>
 						</div>
-						<div class="row">
-							<div class="col" style="display: flex; justify-content: space-between;">
-								<p style="font-size: 10px;">{Module}</p>
-								<p style="font-size: 10px;">{Percentage}% · {Attended}/{Total} </p>
-							</div>
-							<div class="progress px-0" style="height: 10px;">
-								<div class="progress-bar" role="progressbar" style="width: 25%;" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"></div>
-							</div> @*Width changes based on value, so 88% attendance = 88% width.*@
+						<div class="progress w-100" style="height: 8px; margin-bottom: 12px;">
+							<div class="progress-bar" role="progressbar" style="width: 100%;" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
+						</div>
+
+						<div style="display: flex; justify-content: space-between; font-size: 13px;">
+							<span>Databases</span>
+							<span>50% · 1/2</span>
+						</div>
+						<div class="progress w-100" style="height: 8px;">
+							<div class="progress-bar" role="progressbar" style="width: 50%;" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
 						</div>
 					</div>
 				</div>

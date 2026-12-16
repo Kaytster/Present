@@ -8,9 +8,6 @@ namespace Present.Pages.Login
 {
     public class UsernameModel : PageModel
     {
-        //public void OnGet()
-        //{
-        //}
 
         private readonly PresentDbHelper _db;
         public UsernameModel(PresentDbHelper db)

@@ -4,86 +4,109 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - Present</title>
+    <script>
+        (function () {
+            try {
+                if (localStorage.getItem("present-theme") === "dark") {
+                    document.documentElement.setAttribute("data-theme", "dark");
+                }
+            } catch (e) { }
+        })();
+    </script>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/Present.styles.css" asp-append-version="true" />
 </head>
-
-
 <body>
     <header>
-        @* <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light  border-bottom box-shadow mb-3"> *@
-        @*     <div class="container"> *@
-        @*         <a class="navbar-brand" asp-area="" asp-page="/Index">Present</a> *@
-        @*         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent" *@
-        @*                 aria-expanded="false" aria-label="Toggle navigation"> *@
-        @*             <span class="navbar-toggler-icon"></span> *@
-        @*         </button> *@
-        @*         <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between"> *@
-        @*             <ul class="navbar-nav flex-grow-1"> *@
-        @*                 <li class="nav-item"> *@
-        @*                     <a class="nav-link text-dark" asp-area="" asp-page="/Index">Home</a> *@
-        @*                 </li> *@
-        @*                 <li class="nav-item"> *@
-        @*                     <a class="nav-link text-dark" asp-area="" asp-page="/Privacy">Privacy</a> *@
-        @*                 </li> *@
-        @*             </ul> *@
-        @*         </div> *@
-        @*     </div> *@
-        @* </nav> *@
-        <nav class="sidebar">
+        <nav class="sidebar" aria-label="Primary navigation">
             <div class="sidebar-brand">
-                <div class="row">
-                    <div class="col-4">
-                        <img src="/css/images/c9a.jpg" />
-                    </div>
-                    <div class="col-8">
-                        <div class="brand-title" style="font-size:10px; font-weight: 900;">Present</div>
-                        <div class="brand-subtitle" style="font-size:10px;">Sheffield Hallam University</div>
-                    </div>
+                <img src="/css/images/c9a.jpg" alt="Present logo" class="sidebar-logo" />
+                <div class="brand-meta">
+                    <div class="brand-title">Present</div>
+                    <div class="brand-subtitle">Sheffield Hallam University</div>
                 </div>
             </div>
-            <hr />
+
+            <hr class="sidebar-divider" />
+
             <div class="sidebar-nav">
-                <div class="nav btn">
-                    <a class="sidebar-link" asp-page="/Index">Dashboard</a>
-                </div>
-                
-                <div class="nav btn">
-                    <a class="sidebar-link" asp-page="/Index">Check-in</a>
-                </div>
+                <a class="sidebar-link" asp-page="/Index">Dashboard</a>
+                <a class="sidebar-link" asp-page="/Attendance/CheckIn">Check-in</a>
+                <a class="sidebar-link" asp-page="/Attendance/Modules">My Timetable</a>
+                <a class="sidebar-link" asp-page="/Attendance/Modules">My Attendance</a>
+                <a class="sidebar-link" asp-page="/Index">Log Out</a>
+            </div>
 
-                <div class="nav btn">
-                    <a class="sidebar-link" asp-page="/Index">My Timetable</a>
-                </div>
+            <hr class="sidebar-divider" />
 
-                <div class="nav btn">
-                    <a class="sidebar-link" asp-page="/Attendance/Modules">My Attendance</a>
-                </div>
-
-                <div class="nav btn">
-                    <a class="sidebar-link" asp-page="/Index">Log Out</a>
+            <div class="sidebar-footer-controls">
+                <div class="form-check form-switch dark-mode-switch">
+                    <input class="form-check-input"
+                           type="checkbox"
+                           role="switch"
+                           id="darkModeSwitch" />
+                    <label class="form-check-label" for="darkModeSwitch">Dark Mode</label>
                 </div>
             </div>
         </nav>
     </header>
-    <div class="container">
+
+    <div class="app-shell">
         <main role="main" class="pb-3">
+            <div class="page-top-bar">
+                <button type="button" id="layoutBackBtn" class="btn-back-nav" aria-label="Go back to previous page">
+                    &larr; Back
+                </button>
+            </div>
             @RenderBody()
         </main>
-    </div>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - Present - <a asp-area="" asp-page="/Privacy">Privacy</a>
-        </div>
-    </footer>
+        <footer class="border-top footer">
+            <div class="container-fluid">
+                &copy; 2026 - Present - <a asp-area="" asp-page="/Privacy">Privacy</a>
+            </div>
+        </footer>
+    </div>
 
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
+    <script>
+        (function () {
+            var toggle = document.getElementById("darkModeSwitch");
+            if (toggle) {
+                toggle.checked = document.documentElement.getAttribute("data-theme") === "dark";
+                toggle.addEventListener("change", function () {
+                    if (toggle.checked) {
+                        document.documentElement.setAttribute("data-theme", "dark");
+                        try { localStorage.setItem("present-theme", "dark"); } catch (e) { }
+                    } else {
+                        document.documentElement.removeAttribute("data-theme");
+                        try { localStorage.setItem("present-theme", "light"); } catch (e) { }
+                    }
+                });
+            }
+
+            var backBtn = document.getElementById("layoutBackBtn");
+            if (!backBtn) return;
+
+            var path = window.location.pathname.toLowerCase();
+            if (path === "/" || path === "/index") {
+                backBtn.style.display = "none";
+                return;
+            }
+
+            backBtn.addEventListener("click", function () {
+                if (window.history.length > 1 && document.referrer && document.referrer.indexOf(window.location.origin) === 0) {
+                    window.history.back();
+                } else {
+                    window.location.href = "/";
+                }
+            });
+        })();
+    </script>
 
     @await RenderSectionAsync("Scripts", required: false)
 </body>
-
 </html>
