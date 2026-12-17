@@ -1,54 +1,191 @@
-﻿/*.usernameForm {
-    height: 500px;
-    background-color: floralwhite;
-    border: solid;
-    border-color: var(--CoffeeBean);
-    border-width: 1px;
-    border-radius: 40px;
-
-    align-content:center;
-    align-items: center;
-
+﻿html {
+    font-size: 100%;
 }
-.usernameForm > div {
-    background-color: blue;
-    width: 250px;
-}*/
 
-.login {
-    align-content: center;
+body {
+    background-color: var(--Honeydew);
+    color: var(--CoffeeBean);
+    line-height: 1.5;
+    margin: 0;
+}
+
+:focus-visible {
+    outline: 3px solid var(--SteelAzure);
+    outline-offset: 2px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 1rem 1.75rem;
+}
+
+.branding {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+    .branding h1 {
+        margin: 0;
+        color: var(--CoffeeBean);
+        font-size: 1.75rem;
+        font-weight: 700;
+    }
+
+.stat-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.stat-icon--lime {
+    background-color: var(--LightGreen);
+}
+
+.stat-icon img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+.dark-mode .form-check-label {
+    color: var(--CoffeeBean);
+    font-weight: 600;
+}
+
+.landing-hero {
     display: flex;
     justify-content: center;
+    align-items: center;
+    min-height: 65vh;
+    padding: 1.5rem;
+    text-align: center;
+}
+
+.title h1 {
+    color: var(--CoffeeBean);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+}
+
+.title p {
+    color: var(--CoffeeBean);
+    font-size: 1.125rem;
+    max-width: 34rem;
+    margin: 0 auto 1.5rem auto;
+}
+
+.login {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1.5rem 1rem 2.5rem 1rem;
 }
 
 .card {
-    background-color: ghostwhite;
-    height: 500px;
-    width: 500px;
-    border: solid;
-    border-width: 1px;
-    border-color: var(--CoffeeBean);
+    background-color: #FFFFFF;
+    color: var(--CoffeeBean);
+    min-height: 500px;
+    height: auto;
+    width: 100%;
+    max-width: 500px;
+    border: 1.5px solid var(--CoffeeBean);
     border-radius: 25px;
+    padding: 1.75rem;
+    box-shadow: 0 6px 18px rgba(28, 16, 24, 0.06);
 }
+
 .card-header {
-    line-height: 50px;
+    background-color: transparent;
+    border-bottom: 1px solid #C8DDD3;
+    padding: 0 0 1rem 0;
+    margin-bottom: 1.25rem;
+    line-height: 1.35;
 }
+
+    .card-header a {
+        color: var(--SteelAzure);
+        font-weight: 600;
+        text-decoration: underline;
+        padding-right: 1rem;
+    }
+
+        .card-header a:hover {
+            color: var(--CoffeeBean);
+        }
+
+    .card-header p {
+        margin: 0.25rem 0 0 0;
+        color: var(--CoffeeBean);
+    }
+
 .card-body {
     display: flex;
     justify-content: center;
     align-items: center;
-   
+    padding: 0.5rem 0;
 }
 
-.usernameForm > div {
-/*    background-color: blue;*/
-    width: 325px;
-    
+.usernameForm {
+    width: 100%;
+    max-width: 325px;
 }
+
+    .usernameForm > div {
+        width: 100%;
+        margin-bottom: 1.15rem;
+    }
+
+    .usernameForm .form-label {
+        color: var(--CoffeeBean);
+        font-size: 1.25rem !important;
+        font-weight: 600;
+        margin-bottom: 0.4rem;
+    }
+
+    .usernameForm .form-control {
+        color: var(--CoffeeBean);
+        background-color: #FFFFFF;
+        border: 2px solid var(--SteelAzure);
+        border-radius: 10px;
+        min-height: 46px;
+        font-size: 1.25rem !important;
+    }
 
 .next {
     background-color: var(--SteelAzure);
-    width: 325px;
-    font-size: 20px;
+    color: #FFFFFF;
+    border: 2px solid var(--SteelAzure);
+    border-radius: 10px;
+    width: 100%;
+    min-height: 46px;
+    font-size: 1.25rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
 }
 
+    .next:hover {
+        background-color: #06386B;
+        border-color: #06386B;
+        color: #FFFFFF;
+    }
+
+@media (prefers-reduced-motion: reduce) {
+    .next {
+        transition: none;
+    }
+}

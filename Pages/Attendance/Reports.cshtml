@@ -1,0 +1,94 @@
+﻿@page
+@model Present.Pages.Attendance.ReportsModel
+@{
+    ViewData["Title"] = "Reports";
+}
+
+<head>
+    <link rel="stylesheet" href="~/css/Reports.css" asp-append-version="true" />
+</head>
+
+<div class="reports-page">
+    <div class="report-card">
+        <h2 class="report-card-title">Report options</h2>
+
+        <form method="post">
+            <div class="form-grid-2">
+                <div class="field-group">
+                    <label class="field-label" asp-for="StudentScope">Student scope</label>
+                    <select class="field-control" asp-for="StudentScope" asp-items="Model.StudentScopeOptions"></select>
+                </div>
+
+                <div class="field-group">
+                    <label class="field-label" asp-for="SelectedCourseId">Course</label>
+                    <select class="field-control" asp-for="SelectedCourseId" asp-items="Model.CourseOptions"></select>
+                </div>
+
+                <div class="field-group">
+                    <label class="field-label" asp-for="SelectedModuleId">Module</label>
+                    <select class="field-control" asp-for="SelectedModuleId" asp-items="Model.ModuleOptions"></select>
+                </div>
+
+                <div class="field-group">
+                    <label class="field-label" asp-for="SelectedClassId">Class</label>
+                    <select class="field-control" asp-for="SelectedClassId" asp-items="Model.ClassOptions"></select>
+                </div>
+
+                <div class="field-group">
+                    <label class="field-label" asp-for="SessionType">Session type</label>
+                    <select class="field-control" asp-for="SessionType" asp-items="Model.SessionTypeOptions"></select>
+                </div>
+
+                <div class="field-group">
+                    <span class="field-label">Date range</span>
+                    <div class="date-range-grid">
+                        <input class="field-control" type="date" asp-for="FromDate" />
+                        <input class="field-control" type="date" asp-for="ToDate" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="field-group">
+                <span class="field-label">File format</span>
+                <div class="format-group">
+                    <input id="fmtPdf" class="format-radio" type="radio" asp-for="FileFormat" value="PDF" />
+                    <label for="fmtPdf" class="format-pill">PDF</label>
+
+                    <input id="fmtCsv" class="format-radio" type="radio" asp-for="FileFormat" value="CSV" />
+                    <label for="fmtCsv" class="format-pill">CSV</label>
+
+                    <input id="fmtExcel" class="format-radio" type="radio" asp-for="FileFormat" value="Excel" />
+                    <label for="fmtExcel" class="format-pill">Excel</label>
+                </div>
+            </div>
+
+            <div class="field-group">
+                <span class="field-label">Include in report</span>
+                <div class="checkbox-list">
+                    <label class="checkbox-item">
+                        <input type="checkbox" asp-for="IncludeLateMarks" />
+                        <span>Late marks</span>
+                    </label>
+                    <label class="checkbox-item">
+                        <input type="checkbox" asp-for="IncludeExcusedAbsences" />
+                        <span>Excused absences</span>
+                    </label>
+                    <label class="checkbox-item">
+                        <input type="checkbox" asp-for="IncludeStudentIds" />
+                        <span>Student IDs</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="report-actions">
+                <button type="submit" class="btn-generate">Generate report</button>
+                <a asp-page="/Attendance/Reports" class="btn-reset">Reset options</a>
+            </div>
+
+            @if (!string.IsNullOrWhiteSpace(Model.StatusMessage))
+            {
+                <div class="report-summary">@Model.StatusMessage</div>
+            }
+        </form>
+    </div>
+</div>

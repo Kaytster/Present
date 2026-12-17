@@ -1,0 +1,230 @@
+﻿@page
+@model Present.Pages.Dashboard.StaffDashModel
+@{
+	ViewData["Title"] = "Staff Dashboard";
+}
+
+@{
+	var currentDate = DateTime.Today.ToString("dddd, d MMMM yyyy");
+	var reportsThisMonth = 6;
+	var topModule = Model.ModuleBreakdown.FirstOrDefault() ?? new StaffDashModel.ModuleAttendanceItem
+			{
+				ModuleName = "Module 1",
+				Percentage = 0,
+				Attended = 0,
+				Total = 0
+			};
+}
+
+<head>
+	<link rel="stylesheet" href="~/css/Dashboard.css" asp-append-version="true" />
+</head>
+
+<div class="dashboard">
+	<section class="header">
+		<section class="title-line">
+			<div class="header-text">
+				<h2>Welcome back, @Model.FirstName</h2>
+				<p>@currentDate</p>
+			</div>
+		</section>
+
+		<section class="stats">
+
+			<div class="card">
+				<div class="card-body">
+					@* Attendance *@
+					<div class="row">
+						<div class="col-4">
+							<div class="stat-icon stat-icon--lime"> 
+								<img src="/css/images/percentage-dark.png" />	
+							</div>
+						</div>
+						<div class="col-8">
+							<div class="stat-title">Attendance Rate</div>
+							<div class="stat-subtitle">@Model.AttendanceRate%</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="card">
+				<div class="card-body">
+					@* Students *@
+					<div class="row">
+						<div class="col-4">
+							<div class="stat-icon stat-icon--green">
+								<img src="/css/images/checkmark-dark.png" />
+							</div>
+						</div>
+						<div class="col-8">
+							<div class="stat-title">Students Enrolled</div>
+							<div class="stat-subtitle">@Model.StudentsEnrolled</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="card">
+				<div class="card-body">
+					@* 80% *@
+					<div class="row">
+						<div class="col-4">
+							<div class="stat-icon stat-icon--red">
+								<img src="/css/images/clock-dark.png" />
+							</div>
+						</div>
+						<div class="col-8">
+							<div class="stat-title">Students Below 80%</div>
+							<div class="stat-subtitle">@Model.StudentsBelow80</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="card">
+				<div class="card-body">
+					@* Reports *@
+					<div class="row">
+						<div class="col-4">
+							<div class="stat-icon stat-icon--orange">
+								<img src="/css/images/note-dark.png" />
+							</div>
+						</div>
+						<div class="col-8">
+							<div class="stat-title">Reports this Month</div>
+							<div class="stat-subtitle">@reportsThisMonth</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+		</section>
+	</section>
+	<hr />
+
+	<section class="main">
+		<div class="row">
+			<div class="col-7">
+
+				<div class="card" style="margin-bottom: 10px;">
+					<div class="card-body">
+						<div class="card-title" style="display: flex; justify-content: space-between; align-items: center;" >
+							<p> Today's Sessions </p>
+							<div class="mb-3">
+								<a class="checkin btn" asp-page="/Attendance/DisplayCode">Check in to a session</a>
+							</div>
+						</div>
+
+						<div class="row">
+							<div class="col">
+								<p style="font-size: 10px; margin: 0;">Start</p>
+								<p style="font-size: 15px; margin: 0;">10:00:00</p>
+							</div>
+							<div class="col">
+								<p style="font-size: 15px; margin: 0;">Introduction to Programming, Lecture 2</p>
+								<p style="font-size: 10px; margin: 0;">10001</p>
+							</div>
+							<div class="col">
+								<div class="status" style="background-color: var(--Chartreuse)">Opened at 10:00:00</div>
+							</div>
+						</div>
+						<hr />
+						<div class="row">
+							<div class="col">
+								<p style="font-size: 10px; margin: 0;">Start</p>
+								<p style="font-size: 15px; margin: 0;">13:00:00</p>
+							</div>
+							<div class="col">
+								<p style="font-size: 15px; margin: 0;">Databases, Lecture 2</p>
+								<p style="font-size: 10px; margin: 0;">2020</p>
+							</div>
+							<div class="col">
+								<div class="status" style="background-color: var(--Honeydew);">Scheduled</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="card">
+					<div class="card-body">
+						<p> Recent Checkins</p>
+
+						@foreach (var item in Model.RecentCheckins)
+						{
+							var badgeColor = item.Status == "Late" ? "#fe361b" : "#609e21";
+
+							<div class="row" style="display: flex; justify-content: space-between; align-items: center;">
+								<div>
+									<span>@item.StudentName</span>
+									<span>@item.ModuleName</span>
+								</div>
+								<div style="display: flex; gap: 8px; align-items: center;">
+									<span class="status" style="background-color: @badgeColor">@item.Status</span>
+									<a asp-page="/Students/EditAttendance" asp-route-logId="@item.LogId" class="btn btn-primary btn-sm">Edit</a>
+								</div>
+							</div>
+							<hr />
+						}
+					</div>
+				</div>
+
+			</div>
+			<div class="col-4">
+				
+				<div class="card">
+					<div class="card-body">
+						<div class="row">
+							<div class="col-8">
+								<p>Reports</p>
+							</div>
+						</div>
+
+						<div class="mb-3">
+							<a class="checkin btn" asp-page="/Attendance/Reports">View Reports</a>
+						</div>
+					</div>
+				</div>
+				<div class="card">
+					<div class="card-body">
+						<p>Attendance by Module</p>
+
+						<div style="display: flex; justify-content: space-between; font-size: 13px;">
+							<span>@topModule.ModuleName</span>
+							<span>@topModule.Percentage% · @topModule.Attended/@topModule.Total</span>
+						</div>
+						<div class="progress w-100" style="height: 8px; margin-bottom: 12px;">
+							<div class="progress-bar"
+								 role="progressbar"
+								 style="width: @topModule.Percentage%;"
+								 aria-valuenow="@topModule.Percentage"
+								 aria-valuemin="0"
+								 aria-valuemax="100"></div>
+						</div>
+
+						<div style="display: flex; justify-content: space-between; font-size: 13px;">
+							<span>Databases</span>
+							<span>75% · 3/4</span>
+						</div>
+						<div class="progress w-100" style="height: 8px;">
+							<div class="progress-bar"
+								 role="progressbar"
+								 style="width: 75%;"
+								 aria-valuenow="75"
+								 aria-valuemin="0"
+								 aria-valuemax="100"></div>
+						</div>
+					</div>
+				</div>
+
+			</div>
+		</div>
+	</section>
+</div>
+
+@* <a href="https://www.flaticon.com/free-icons/percentage" title="percentage icons">Percentage icons created by Roundicons - Flaticon</a> *@
+@* <a href="https://www.flaticon.com/free-icons/attend" title="attend icons">Attend icons created by juicy_fish - Flaticon</a> *@
+@* <a href="https://www.flaticon.com/free-icons/clock" title="clock icons">Clock icons created by CreativeCons - Flaticon</a> *@
+@* <a href="https://www.flaticon.com/free-icons/notepad" title="notepad icons">Notepad icons created by Magnific - Flaticon</a> *@
+@* <div> Icons made by <a href="https://www.flaticon.com/authors/pixel-perfect" title="Pixel perfect"> Pixel perfect </a> from <a href="https://www.flaticon.com/" title="Flaticon">www.flaticon.com'</a></div> *@
+

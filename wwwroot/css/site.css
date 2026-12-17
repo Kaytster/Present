@@ -1,36 +1,381 @@
 :root {
-    --Honeydew: #E3F5ED; /*Background*/
+    --Honeydew: #E3F5ED; /* Background */
     --Chartreuse: #C3F73A;
     --LightGreen: #95E06C;
     --MintLeaf: #68B684;
     --SteelAzure: #094D92;
-    --CoffeeBean: #1C1018; /*Text*/
+    --CoffeeBean: #1C1018; /* Text */
+
+    --bg-page: var(--Honeydew);
+    --bg-sidebar: #F4FBF7;
+    --bg-surface: #FFFFFF;
+    --text-primary: var(--CoffeeBean);
+    --border-subtle: #B6D6C7;
+    --focus-ring: var(--SteelAzure);
+}
+
+html[data-theme="dark"] {
+    --bg-page: var(--CoffeeBean); /* #1C1018 */
+    --bg-sidebar: #261620;
+    --bg-surface: #2C1A25;
+    --text-primary: var(--Honeydew); /* #E3F5ED */
+    --border-subtle: #4A3140;
+    --focus-ring: var(--LightGreen); 
 }
 
 html {
-  font-size: 14px;
+    font-size: 14px;
+    position: relative;
+    min-height: 100%;
 }
 
 @media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
+    html {
+        font-size: 16px;
+    }
 }
 
 body {
-  margin-bottom: 60px;
-  background-color: var(--Honeydew);
+    margin: 0;
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    line-height: 1.5;
 }
 
-.navbar {
-    background-color: var(--MintLeaf);
+:focus-visible,
+.btn:focus,
+.btn:active:focus,
+.btn-link.nav-link:focus,
+.form-control:focus,
+.form-check-input:focus {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 0.15rem var(--bg-surface), 0 0 0 0.3rem var(--focus-ring);
+}
+
+.sidebar {
+    background-color: var(--bg-sidebar);
+    color: var(--text-primary);
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 220px;
+    padding: 1rem;
+    overflow-y: auto;
+    z-index: 1000;
+    border-right: 1.5px solid var(--MintLeaf);
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.sidebar-logo {
+    border-radius: 50%;
+    width: 48px;
+    height: 48px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.brand-meta {
+    min-width: 0;
+}
+
+.brand-title {
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    line-height: 1.2;
+}
+
+.brand-subtitle {
+    font-size: 0.8rem;
+    color: var(--text-primary);
+    line-height: 1.25;
+    margin-top: 0.15rem;
+}
+
+.sidebar-divider {
+    border: 0;
+    border-top: 1px solid var(--border-subtle);
+    margin: 0.9rem 0;
+    opacity: 1;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    min-height: 42px;
+    padding: 0.5rem 0.75rem;
+    border-radius: 8px;
+    color: var(--text-primary);
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+    .sidebar-link:hover {
+        background-color: var(--SteelAzure);
+        color: var(--Honeydew);
+    }
+
+.sidebar-footer-controls {
+    margin-top: auto;
+    padding-top: 0.5rem;
+}
+
+.dark-mode-switch {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding-left: 0;
+    min-height: 40px;
+}
+
+    .dark-mode-switch .form-check-input {
+        margin-left: 0;
+        width: 2.5rem;
+        height: 1.3rem;
+        cursor: pointer;
+        border-color: var(--SteelAzure);
+    }
+
+        .dark-mode-switch .form-check-input:checked {
+            background-color: var(--SteelAzure);
+            border-color: var(--SteelAzure);
+        }
+
+    .dark-mode-switch .form-check-label {
+        color: var(--text-primary);
+        font-weight: 600;
+        font-size: 0.92rem;
+        cursor: pointer;
+    }
+
+.app-shell {
+    margin-left: 220px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 1rem 1.5rem 2rem 1.5rem;
+}
+
+    .app-shell > main {
+        flex: 1 0 auto;
+    }
+
+.page-top-bar {
+    display: flex;
+    align-items: center;
+    margin-bottom: 0.75rem;
+}
+
+.btn-back-nav {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 40px;
+    padding: 0.4rem 0.85rem;
+    border-radius: 8px;
+    border: 2px solid var(--SteelAzure);
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+    .btn-back-nav:hover {
+        background-color: var(--SteelAzure);
+        color: var(--Honeydew);
+    }
+
+.footer {
+    margin-top: 1.5rem;
+    padding-top: 0.85rem;
+    color: var(--text-primary);
+    border-top-color: var(--border-subtle) !important;
+    font-size: 0.9rem;
+}
+
+    .footer a {
+        color: var(--text-primary);
+        font-weight: 600;
+    }
+
+html[data-theme="dark"] body,
+html[data-theme="dark"] .dashboard,
+html[data-theme="dark"] .modules-page,
+html[data-theme="dark"] .reports-page,
+html[data-theme="dark"] .students-page,
+html[data-theme="dark"] .checkin,
+html[data-theme="dark"] .edit {
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+}
+
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .card-header,
+html[data-theme="dark"] .card-body,
+html[data-theme="dark"] .module-card,
+html[data-theme="dark"] .report-card,
+html[data-theme="dark"] .kpi-card,
+html[data-theme="dark"] .filter-card,
+html[data-theme="dark"] .table-card,
+html[data-theme="dark"] .students-table th,
+html[data-theme="dark"] .students-table td,
+html[data-theme="dark"] .table-footer,
+html[data-theme="dark"] .report-summary,
+html[data-theme="dark"] .format-pill,
+html[data-theme="dark"] .btn-outline-action,
+html[data-theme="dark"] .btn-reset,
+html[data-theme="dark"] .btn-edit-student,
+html[data-theme="dark"] .page-btn {
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+    border-color: var(--border-subtle);
+}
+
+html[data-theme="dark"] .form-control,
+html[data-theme="dark"] .form-select,
+html[data-theme="dark"] .filter-control,
+html[data-theme="dark"] .field-control,
+html[data-theme="dark"] .sort-select,
+html[data-theme="dark"] .code-box .form-control,
+html[data-theme="dark"] .code-box input,
+html[data-theme="dark"] #code {
+    background-color: #160C12;
+    color: var(--text-primary);
+    border-color: var(--MintLeaf);
+}
+
+html[data-theme="dark"] .format-radio:checked + .format-pill {
+    background-color: var(--SteelAzure);
+    color: var(--Honeydew);
+    border-color: var(--LightGreen);
+}
+
+html[data-theme="dark"] .progress,
+html[data-theme="dark"] .progress-track,
+html[data-theme="dark"] .mini-progress-track {
+    background-color: #3A2431;
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        position: static;
+        width: 100%;
+        height: auto;
+        border-right: none;
+        border-bottom: 1.5px solid var(--MintLeaf);
+    }
+
+    .app-shell {
+        margin-left: 0;
+        padding: 1rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sidebar-link,
+    .btn-back-nav {
+        transition: none;
+    }
+}
+
+html[data-theme="dark"] body,
+html[data-theme="dark"] .dashboard,
+html[data-theme="dark"] .modules-page,
+html[data-theme="dark"] .reports-page,
+html[data-theme="dark"] .students-page,
+html[data-theme="dark"] .checkin,
+html[data-theme="dark"] .edit,
+html[data-theme="dark"] .login-page,
+html[data-theme="dark"] .auth-wrapper {
+    background-color: var(--CoffeeBean);
+    color: var(--Honeydew);
+}
+
+html[data-theme="dark"] h1,
+html[data-theme="dark"] h2,
+html[data-theme="dark"] h3,
+html[data-theme="dark"] h4,
+html[data-theme="dark"] h5,
+html[data-theme="dark"] h6,
+html[data-theme="dark"] p,
+html[data-theme="dark"] label,
+html[data-theme="dark"] .stat-title,
+html[data-theme="dark"] .stat-subtitle,
+html[data-theme="dark"] .edit-label,
+html[data-theme="dark"] .edit-value,
+html[data-theme="dark"] .field-label,
+html[data-theme="dark"] .filter-label,
+html[data-theme="dark"] .kpi-label,
+html[data-theme="dark"] .kpi-value {
+    color: var(--Honeydew);
+}
+
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .card-header,
+html[data-theme="dark"] .card-body,
+html[data-theme="dark"] .module-card,
+html[data-theme="dark"] .report-card,
+html[data-theme="dark"] .kpi-card,
+html[data-theme="dark"] .filter-card,
+html[data-theme="dark"] .table-card,
+html[data-theme="dark"] .students-table th,
+html[data-theme="dark"] .students-table td,
+html[data-theme="dark"] .table-footer,
+html[data-theme="dark"] .report-summary,
+html[data-theme="dark"] .format-pill,
+html[data-theme="dark"] .btn-outline-action,
+html[data-theme="dark"] .btn-reset,
+html[data-theme="dark"] .btn-edit-student,
+html[data-theme="dark"] .page-btn {
+    background-color: #2A1823;
+    color: var(--Honeydew);
+    border-color: #4E3444;
+}
+
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] .form-control,
+html[data-theme="dark"] .form-select,
+html[data-theme="dark"] .filter-control,
+html[data-theme="dark"] .field-control,
+html[data-theme="dark"] .sort-select,
+html[data-theme="dark"] .code-box .form-control,
+html[data-theme="dark"] .code-box input,
+html[data-theme="dark"] #code {
+    background-color: #140A10;
+    color: var(--Honeydew);
+    border-color: var(--MintLeaf);
+}
+
+    html[data-theme="dark"] input::placeholder,
+    html[data-theme="dark"] textarea::placeholder,
+    html[data-theme="dark"] .form-control::placeholder {
+        color: #B8D4C7;
+        opacity: 1;
+    }
+
+html[data-theme="dark"] .progress,
+html[data-theme="dark"] .progress-track,
+html[data-theme="dark"] .mini-progress-track {
+    background-color: #3D2534;
 }

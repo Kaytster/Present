@@ -1,3 +1,4 @@
+using Present.Models;
 namespace Present
 {
     public class Program
@@ -8,6 +9,8 @@ namespace Present
 
             // Add services to the container.
             builder.Services.AddRazorPages();
+            builder.Services.AddScoped<PresentDbHelper>();
+            builder.Services.AddSession();
 
             var app = builder.Build();
 
@@ -23,6 +26,8 @@ namespace Present
             app.UseStaticFiles();
 
             app.UseRouting();
+
+            app.UseSession();
 
             app.UseAuthorization();
 

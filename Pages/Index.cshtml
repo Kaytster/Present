@@ -1,10 +1,29 @@
 ﻿@page
-@model IndexModel
+@model Present.Pages.Home.IndexModel
 @{
-    ViewData["Title"] = "Home page";
+	ViewData["Title"] = "Present - Attendance Checkin System";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<head>
+	<link rel="stylesheet" href="~/css/Login.css" asp-append-version="true" />
+</head>
+
+<div class="header" style="display:flex; justify-content:space-between">
+	<div class="branding" style="display:flex; justify-content:space-between">
+		<div class="stat-icon stat-icon--lime">
+			<img src="/css/images/percentage-dark.png" />
+		</div>
+		<h1 style="margin-left:20px;">Present</h1>
+	</div>
 </div>
+
+<section style="display:flex; justify-content:center; align-items:center">
+	<div class="title">
+		<h1> Attendance, made simple.</h1>
+		<p> Students check in with a code. Tutors see who is in the room.</p>
+
+		<div class="mb-3">
+			<a class="next btn" asp-page="/Login/Username">Login</a>
+		</div>
+	</div>
+</section>

@@ -1,0 +1,54 @@
+﻿@page
+@model Present.Pages.Attendance.DisplayCodeModel
+@{
+	ViewData["Title"] = "Checkin - Display Code";
+}
+@{
+	var digits = (Model.CurrentCode ?? "000000").PadRight(6, '0').Take(6).ToArray();
+}
+
+
+<head>
+	<link rel="stylesheet" href="~/css/Checkin.css" asp-append-version="true" />
+</head>
+
+<div class="checkin">
+	<div class="card">
+		<div class="card-header">
+			<p style="font-size: 40px;">Enter Code</p>
+			<small id="timerText">Refreshing in <span id="secondsLeft">@Model.SecondsRemaining</span>s</small>
+		</div>
+		<div class="card-body">
+
+			<div class="mb-3 code-box">
+			
+				@for (int i = 0; i < digits.Length; i++)
+				{
+					var paddingStyle = i < digits.Length - 1 ? "padding-right: 15px;" : string.Empty;
+					<p class="code-digit" style="font-size: 50px; margin: 0; @paddingStyle">@digits[i]</p>
+				}
+
+				</div>
+		</div>
+	</div>
+</div>
+
+<script>
+	(function () {
+		let remaining = @Model.SecondsRemaining;
+		const secondsEl = document.getElementById("secondsLeft");
+
+		const interval = setInterval(() => {
+			remaining--;
+			if (remaining <= 0) {
+				clearInterval(interval);
+				window.location.reload();
+				return;
+			}
+			if (secondsEl) {
+				secondsEl.textContent = remaining;
+			}
+		}, 1000);
+	})();
+</script>
+

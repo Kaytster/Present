@@ -8,7 +8,6 @@
 <head>
 	<link rel="stylesheet" href="~/css/Login.css" asp-append-version="true" />
 </head>
-<h1>LOGINN</h1>
 
 <div class="login">
 	<div class="card">
@@ -17,17 +16,23 @@
 			<p style="font-size: 40px;">Sign In</p>
 		</div>
 		<div class="card-body">
-			<form asp-action="Login" class="usernameForm">
+			<form method="post" class="usernameForm">
 				<div class="mb-3">
-					<label @* asp-for="username" *@ class="form-label" style="font-size: 20px;">Username</label>
-					<input type="text"
-						id="username"
-						name="username"
-						class="form-control" 
-						style="font-size: 20px;"/>
+					<label asp-for="UniEmail" class="form-label" style="font-size: 20px;">Username</label>
+					<input asp-for="UniEmail"
+					type="text"
+					id="username"
+					name="UniEmail"
+					class="form-control"
+					style="font-size: 20px;" />
 				</div>
+
+				@if (!string.IsNullOrEmpty(Model.StatusMessage))
+				{
+					<p class="text-danger">@Model.StatusMessage</p>
+				}
 				<div class="mb-3">
-					<a class="next btn" asp-page="/Login/Password">Next</a>
+					<button type="submit" class="next btn">Next</button>
 				</div>
 			</form>
 		</div>
